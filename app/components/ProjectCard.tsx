@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import BorderGlow from "./BorderGlow";
+import ScrollReveal from "./ScrollReveal";
 
 // ── SVG Thumbnails ──────────────────────────────────────────────
 
@@ -211,7 +213,6 @@ export type ProjectCardLanguage = "EN" | "TR";
 interface ProjectCardProps {
   project: ProjectCardData;
   index: number;
-  variants: Variants;
   reducedMotion: boolean;
   language?: ProjectCardLanguage;
 }
@@ -293,7 +294,6 @@ function ProjectLink({ href, label, ariaLabel, externalHint, github = false }: P
 export default function ProjectCard({
   project,
   index,
-  variants,
   reducedMotion,
   language = "EN",
 }: ProjectCardProps) {
@@ -307,365 +307,361 @@ export default function ProjectCard({
   const hasEvidence = Boolean(project.contribution || project.outcome || project.metricSource);
 
   return (
-    <motion.article
-      variants={variants}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      onFocusCapture={() => setFocusWithin(true)}
-      onBlurCapture={(event) => {
-        if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget as Node)) {
-          setFocusWithin(false);
+    <ScrollReveal className="h-full" delay={index * 0.08} distance={30} from={0.985}>
+      <motion.article
+        onHoverStart={() => setHovered(true)}
+        onHoverEnd={() => setHovered(false)}
+        onFocusCapture={() => setFocusWithin(true)}
+        onBlurCapture={(event) => {
+          if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget as Node)) {
+            setFocusWithin(false);
+          }
+        }}
+        whileHover={
+          reducedMotion
+            ? undefined
+            : { y: -8, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }
         }
-      }}
-      whileHover={
-        reducedMotion
-          ? undefined
-          : { y: -8, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }
-      }
-      style={{
-        position: "relative",
-        background: "var(--bg-surface)",
-        border: `1px solid ${active ? "rgba(19,26,39,0.28)" : "rgba(19,26,39,0.10)"}`,
-        borderRadius: 20,
-        boxShadow: active
-          ? "0 24px 48px -12px rgba(17,24,39,0.18), 0 4px 12px rgba(17,24,39,0.06)"
-          : "0 2px 4px rgba(17,24,39,0.04), 0 8px 20px -4px rgba(17,24,39,0.06)",
-        transition:
-          "box-shadow 180ms cubic-bezier(0.22,1,0.36,1), border-color 140ms cubic-bezier(0.22,1,0.36,1)",
-        display: "flex",
-        flexDirection: "column",
-        overflow: "visible",
-      }}
-    >
-      {project.hasSprite && (
-        <Image
-          src="/baris-idle.png"
-          alt=""
-          aria-hidden="true"
-          width={112}
-          height={168}
-          draggable={false}
-          className="pixel-art pointer-events-none select-none"
-          style={{
-            position: "absolute",
-            right: 22,
-            bottom: "calc(100% - 10px)",
-            width: "auto",
-            height: 168,
-            zIndex: 5,
-            filter: "drop-shadow(0 10px 8px rgba(17,24,39,0.20))",
-            transform: active && !reducedMotion ? "translateY(-6px)" : "translateY(0)",
-            transition: "transform 180ms cubic-bezier(0.22,1,0.36,1)",
-          }}
-        />
-      )}
-
-      <div
         style={{
+          position: "relative",
           display: "flex",
           flexDirection: "column",
-          flex: 1,
-          borderRadius: 20,
-          overflow: "hidden",
-          textDecoration: "none",
-          color: "inherit",
+          height: "100%",
+          overflow: "visible",
         }}
       >
-        {/* 16:9 thumbnail */}
-        <div
-          style={{
-            aspectRatio: "16/9",
-            overflow: "hidden",
-            borderBottom: "1px solid rgba(19,26,39,0.08)",
-            position: "relative",
-            flexShrink: 0,
-          }}
-        >
-          <motion.div
-            style={{ width: "100%", height: "100%" }}
-            animate={{ scale: active && !reducedMotion ? 1.04 : 1 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {project.image ? (
-              <Image
-                src={project.image}
-                alt={project.imageAlt ?? t.previewAlt(project.title)}
-                fill
-                sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 365px"
-                style={{ objectFit: "cover" }}
-              />
-            ) : (
-              <div aria-hidden="true" style={{ width: "100%", height: "100%" }}>
-                <Thumb />
-              </div>
-            )}
-          </motion.div>
-          {/* tag pill */}
-          <div
+        {project.hasSprite && (
+          <Image
+            src="/baris-idle.png"
+            alt=""
+            aria-hidden="true"
+            width={112}
+            height={168}
+            draggable={false}
+            className="pixel-art pointer-events-none select-none"
             style={{
               position: "absolute",
-              top: 12,
-              left: 12,
-              background: "rgba(252,252,249,0.92)",
-              backdropFilter: "blur(6px)",
-              border: "1px solid rgba(19,26,39,0.1)",
-              borderRadius: 9999,
-              padding: "4px 10px",
-              fontSize: 9.5,
-              fontWeight: 700,
-              letterSpacing: "0.12em",
-              color: "#202837",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
+              right: 22,
+              bottom: "calc(100% - 10px)",
+              width: "auto",
+              height: 168,
+              zIndex: 5,
+              filter: "drop-shadow(0 10px 8px rgba(17,24,39,0.20))",
+              transform: active && !reducedMotion ? "translateY(-6px)" : "translateY(0)",
+              transition: "transform 180ms cubic-bezier(0.22,1,0.36,1)",
             }}
-          >
-            <span
-              style={{
-                width: 5,
-                height: 5,
-                borderRadius: "50%",
-                background: "#5fa37a",
-                display: "inline-block",
-                flexShrink: 0,
-              }}
-            />
-            {project.tag}
-          </div>
-        </div>
+          />
+        )}
 
-        {/* Body */}
-        <div
-          style={{
-            padding: "20px 22px 18px",
-            display: "flex",
-            flexDirection: "column",
-            gap: 10,
-            flex: 1,
-          }}
-        >
-          {/* eyebrow */}
+        <BorderGlow borderRadius={20} glowRadius={24} className="flex-1">
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              gap: 8,
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: "0.16em",
-              color: "var(--text-muted)",
-              textTransform: "uppercase",
+              flexDirection: "column",
+              height: "100%",
+              borderRadius: 19,
+              overflow: "hidden",
+              textDecoration: "none",
+              color: "inherit",
             }}
           >
-            <span>{project.year}</span>
-            <span
+            {/* 16:9 thumbnail */}
+            <div
               style={{
-                width: 3,
-                height: 3,
-                borderRadius: "50%",
-                background: "#c8ccd2",
-                display: "inline-block",
+                aspectRatio: "16/9",
+                overflow: "hidden",
+                borderBottom: "1px solid rgba(19,26,39,0.08)",
+                position: "relative",
                 flexShrink: 0,
               }}
-            />
-            <span>{project.role}</span>
-          </div>
+            >
+              <motion.div
+                style={{ width: "100%", height: "100%" }}
+                animate={{ scale: active && !reducedMotion ? 1.04 : 1 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt ?? t.previewAlt(project.title)}
+                    fill
+                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 365px"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <div aria-hidden="true" style={{ width: "100%", height: "100%" }}>
+                    <Thumb />
+                  </div>
+                )}
+              </motion.div>
+              {/* tag pill */}
+              <div
+                style={{
+                  position: "absolute",
+                  top: 12,
+                  left: 12,
+                  background: "rgba(252,252,249,0.92)",
+                  backdropFilter: "blur(6px)",
+                  border: "1px solid rgba(19,26,39,0.1)",
+                  borderRadius: 9999,
+                  padding: "4px 10px",
+                  fontSize: 9.5,
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  color: "#202837",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                }}
+              >
+                <span
+                  style={{
+                    width: 5,
+                    height: 5,
+                    borderRadius: "50%",
+                    background: "#5fa37a",
+                    display: "inline-block",
+                    flexShrink: 0,
+                  }}
+                />
+                {project.tag}
+              </div>
+            </div>
 
-          {/* title */}
-          <h3
-            style={{
-              fontFamily: "var(--font-fraunces)",
-              fontSize: 22,
-              fontWeight: 500,
-              lineHeight: 1.15,
-              color: "var(--text-primary)",
-              margin: 0,
-              letterSpacing: "-0.01em",
-            }}
-          >
-            {project.title}
-          </h3>
-
-          {/* description */}
-          <p
-            style={{
-              fontSize: 13.5,
-              lineHeight: 1.6,
-              color: "var(--text-secondary)",
-              margin: 0,
-            }}
-          >
-            {project.description}
-          </p>
-
-          {/* Optional, source-backed case-study evidence */}
-          {hasEvidence && (
-            <dl
+            {/* Body */}
+            <div
               style={{
+                padding: "20px 22px 18px",
                 display: "flex",
                 flexDirection: "column",
                 gap: 10,
-                margin: "2px 0 0",
-                padding: "12px 14px",
-                border: "1px solid rgba(19,26,39,0.08)",
-                borderRadius: 12,
-                background: "rgba(238,241,246,0.72)",
+                flex: 1,
               }}
             >
-              {project.contribution && (
-                <div>
-                  <dt
-                    style={{
-                      marginBottom: 3,
-                      fontSize: 9.5,
-                      fontWeight: 700,
-                      letterSpacing: "0.14em",
-                      color: "var(--text-secondary)",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {t.contribution}
-                  </dt>
-                  <dd style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--text-primary)" }}>
-                    {project.contribution}
-                  </dd>
-                </div>
-              )}
-              {project.outcome && (
-                <div>
-                  <dt
-                    style={{
-                      marginBottom: 3,
-                      fontSize: 9.5,
-                      fontWeight: 700,
-                      letterSpacing: "0.14em",
-                      color: "var(--text-secondary)",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {t.outcome}
-                  </dt>
-                  <dd style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--text-primary)" }}>
-                    {project.outcome}
-                  </dd>
-                </div>
-              )}
-              {project.metricSource && (
-                <div>
-                  <dt
-                    style={{
-                      marginBottom: 3,
-                      fontSize: 9.5,
-                      fontWeight: 700,
-                      letterSpacing: "0.14em",
-                      color: "var(--text-secondary)",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {t.metricSource}
-                  </dt>
-                  <dd style={{ margin: 0, fontSize: 11.5, lineHeight: 1.5, color: "var(--text-secondary)" }}>
-                    {project.metricSourceUrl ? (
-                      <a
-                        href={project.metricSourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.metricSource} (${t.newTab})`}
-                        className="focus-ring -mx-0.5 inline-block rounded-sm px-0.5 py-1 underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
-                      >
-                        {project.metricSource} ↗
-                      </a>
-                    ) : (
-                      project.metricSource
-                    )}
-                  </dd>
-                </div>
-              )}
-            </dl>
-          )}
-
-          {/* tech chips */}
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 6,
-              alignItems: "center",
-              marginTop: 2,
-            }}
-          >
-            {visibleStack.map((s) => (
-              <span
-                key={s}
-                className="stack-chip"
+              {/* eyebrow */}
+              <div
                 style={{
-                  fontSize: 11,
-                  fontWeight: 500,
-                  color: "#202837",
-                  background: "#eef1f6",
-                  border: "1px solid rgba(19,26,39,0.06)",
-                  borderRadius: 9999,
-                  padding: "3.5px 10px",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {s}
-              </span>
-            ))}
-            {extra > 0 && (
-              <span
-                style={{
-                  fontSize: 11,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  fontSize: 10,
                   fontWeight: 600,
+                  letterSpacing: "0.16em",
                   color: "var(--text-muted)",
-                  padding: "3.5px 4px",
-                  whiteSpace: "nowrap",
+                  textTransform: "uppercase",
                 }}
               >
-                +{extra}
-              </span>
-            )}
-          </div>
+                <span>{project.year}</span>
+                <span
+                  style={{
+                    width: 3,
+                    height: 3,
+                    borderRadius: "50%",
+                    background: "#c8ccd2",
+                    display: "inline-block",
+                    flexShrink: 0,
+                  }}
+                />
+                <span>{project.role}</span>
+              </div>
 
-          {/* Explicit links avoid nesting interactive elements inside a card-wide anchor. */}
-          <nav
-            aria-label={t.links(project.title)}
-            style={{
-              marginTop: "auto",
-              paddingTop: 14,
-              borderTop: "1px dashed rgba(19,26,39,0.12)",
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: 8,
-            }}
-          >
-            <ProjectLink
-              href={project.link}
-              label={project.action}
-              ariaLabel={t.githubLabel(project.title)}
-              externalHint={t.newTab}
-              github
-            />
-            {project.demoUrl && (
-              <ProjectLink
-                href={project.demoUrl}
-                label={t.demo}
-                ariaLabel={t.demoLabel(project.title)}
-                externalHint={t.newTab}
-              />
-            )}
-            {project.caseStudyUrl && (
-              <ProjectLink
-                href={project.caseStudyUrl}
-                label={t.caseStudy}
-                ariaLabel={t.caseStudyLabel(project.title)}
-                externalHint={t.newTab}
-              />
-            )}
-          </nav>
-        </div>
-      </div>
-    </motion.article>
+              {/* title */}
+              <h3
+                style={{
+                  fontFamily: "var(--font-fraunces)",
+                  fontSize: 22,
+                  fontWeight: 500,
+                  lineHeight: 1.15,
+                  color: "var(--text-primary)",
+                  margin: 0,
+                  letterSpacing: "-0.01em",
+                }}
+              >
+                {project.title}
+              </h3>
+
+              {/* description */}
+              <p
+                style={{
+                  fontSize: 13.5,
+                  lineHeight: 1.6,
+                  color: "var(--text-secondary)",
+                  margin: 0,
+                }}
+              >
+                {project.description}
+              </p>
+
+              {/* Optional, source-backed case-study evidence */}
+              {hasEvidence && (
+                <dl
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 10,
+                    margin: "2px 0 0",
+                    padding: "12px 14px",
+                    border: "1px solid rgba(19,26,39,0.08)",
+                    borderRadius: 12,
+                    background: "rgba(238,241,246,0.72)",
+                  }}
+                >
+                  {project.contribution && (
+                    <div>
+                      <dt
+                        style={{
+                          marginBottom: 3,
+                          fontSize: 9.5,
+                          fontWeight: 700,
+                          letterSpacing: "0.14em",
+                          color: "var(--text-secondary)",
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {t.contribution}
+                      </dt>
+                      <dd style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--text-primary)" }}>
+                        {project.contribution}
+                      </dd>
+                    </div>
+                  )}
+                  {project.outcome && (
+                    <div>
+                      <dt
+                        style={{
+                          marginBottom: 3,
+                          fontSize: 9.5,
+                          fontWeight: 700,
+                          letterSpacing: "0.14em",
+                          color: "var(--text-secondary)",
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {t.outcome}
+                      </dt>
+                      <dd style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--text-primary)" }}>
+                        {project.outcome}
+                      </dd>
+                    </div>
+                  )}
+                  {project.metricSource && (
+                    <div>
+                      <dt
+                        style={{
+                          marginBottom: 3,
+                          fontSize: 9.5,
+                          fontWeight: 700,
+                          letterSpacing: "0.14em",
+                          color: "var(--text-secondary)",
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {t.metricSource}
+                      </dt>
+                      <dd style={{ margin: 0, fontSize: 11.5, lineHeight: 1.5, color: "var(--text-secondary)" }}>
+                        {project.metricSourceUrl ? (
+                          <a
+                            href={project.metricSourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.metricSource} (${t.newTab})`}
+                            className="focus-ring -mx-0.5 inline-block rounded-sm px-0.5 py-1 underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
+                          >
+                            {project.metricSource} ↗
+                          </a>
+                        ) : (
+                          project.metricSource
+                        )}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+
+              {/* tech chips */}
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 6,
+                  alignItems: "center",
+                  marginTop: 2,
+                }}
+              >
+                {visibleStack.map((s) => (
+                  <span
+                    key={s}
+                    className="stack-chip"
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 500,
+                      color: "#202837",
+                      background: "#eef1f6",
+                      border: "1px solid rgba(19,26,39,0.06)",
+                      borderRadius: 9999,
+                      padding: "3.5px 10px",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {s}
+                  </span>
+                ))}
+                {extra > 0 && (
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: "var(--text-muted)",
+                      padding: "3.5px 4px",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    +{extra}
+                  </span>
+                )}
+              </div>
+
+              {/* Explicit links avoid nesting interactive elements inside a card-wide anchor. */}
+              <nav
+                aria-label={t.links(project.title)}
+                style={{
+                  marginTop: "auto",
+                  paddingTop: 14,
+                  borderTop: "1px dashed rgba(19,26,39,0.12)",
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 8,
+                }}
+              >
+                <ProjectLink
+                  href={project.link}
+                  label={project.action}
+                  ariaLabel={t.githubLabel(project.title)}
+                  externalHint={t.newTab}
+                  github
+                />
+                {project.demoUrl && (
+                  <ProjectLink
+                    href={project.demoUrl}
+                    label={t.demo}
+                    ariaLabel={t.demoLabel(project.title)}
+                    externalHint={t.newTab}
+                  />
+                )}
+                {project.caseStudyUrl && (
+                  <ProjectLink
+                    href={project.caseStudyUrl}
+                    label={t.caseStudy}
+                    ariaLabel={t.caseStudyLabel(project.title)}
+                    externalHint={t.newTab}
+                  />
+                )}
+              </nav>
+            </div>
+          </div>
+        </BorderGlow>
+      </motion.article>
+    </ScrollReveal>
   );
 }

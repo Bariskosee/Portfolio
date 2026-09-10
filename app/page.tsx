@@ -7,6 +7,8 @@ import MatrixName from "./components/MatrixName";
 import { TechSphere } from "./components/TechSphere";
 import WhoamiCard from "./components/WhoamiCard";
 import ProjectCard, { type ProjectCardData } from "./components/ProjectCard";
+import BorderGlow from "./components/BorderGlow";
+import ScrollReveal from "./components/ScrollReveal";
 import ExperienceCard, { type ExperienceCardData } from "./components/ExperienceCard";
 
 const ParticleFloor = dynamic(() => import("./components/ParticleFloor"), {
@@ -420,32 +422,12 @@ export default function Home() {
     window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
   };
 
-  const revealVariants: Variants = {
+  const heroVariants: Variants = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.52, ease: easePremium },
-    },
-  };
-
-  const gridVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: reduceMotion ? 0 : 0.1,
-        delayChildren: reduceMotion ? 0 : 0.08,
-      },
-    },
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 20 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.46, ease: easePremium },
+      transition: { duration: reduceMotion ? 0 : 0.72, ease: easePremium },
     },
   };
 
@@ -602,7 +584,7 @@ export default function Home() {
           >
             <motion.div
               className="mx-auto flex w-full max-w-4xl flex-col items-center text-center"
-              variants={revealVariants}
+              variants={heroVariants}
               initial="hidden"
               animate="show"
             >
@@ -689,13 +671,7 @@ export default function Home() {
             className="relative scroll-mt-24 px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
             <div className="mx-auto w-full max-w-6xl">
-              <motion.div
-                className="flex flex-col gap-3"
-                variants={revealVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.3 }}
-              >
+              <ScrollReveal className="flex flex-col gap-3" distance={34}>
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.projectsEyebrow}
                 </p>
@@ -705,27 +681,22 @@ export default function Home() {
                 <p className="max-w-2xl font-sans text-sm leading-relaxed text-text-secondary md:text-base">
                   {t.projectsSubtitle}
                 </p>
-              </motion.div>
+              </ScrollReveal>
 
-              <motion.div
+              <div
                 key={`project-grid-${language}`}
                 className="mt-12 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-                variants={gridVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.08 }}
               >
                 {projects[language].map((project, index) => (
                   <ProjectCard
                     key={project.title}
                     project={project}
                     index={index}
-                    variants={cardVariants}
                     reducedMotion={reduceMotion}
                     language={language}
                   />
                 ))}
-              </motion.div>
+              </div>
 
               <div className="mt-10 flex justify-center">
                 <a
@@ -747,13 +718,7 @@ export default function Home() {
             className="relative scroll-mt-24 border-t border-border-soft px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
             <div className="mx-auto w-full max-w-6xl">
-              <motion.div
-                className="flex flex-col gap-3"
-                variants={revealVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.3 }}
-              >
+              <ScrollReveal className="flex flex-col gap-3" distance={34}>
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.experienceEyebrow}
                 </p>
@@ -766,26 +731,18 @@ export default function Home() {
                 <p className="max-w-2xl font-sans text-sm leading-relaxed text-text-secondary md:text-base">
                   {t.experienceSubtitle}
                 </p>
-              </motion.div>
+              </ScrollReveal>
 
-              <motion.ol
-                key={`experience-list-${language}`}
-                className="mt-12 space-y-6"
-                variants={gridVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.08 }}
-              >
+              <ol key={`experience-list-${language}`} className="mt-12 space-y-6">
                 {experiences[language].map((experience, index) => (
                   <ExperienceCard
                     key={`${experience.organization}-${experience.role}`}
                     experience={experience}
                     index={index}
-                    variants={cardVariants}
                     reducedMotion={reduceMotion}
                   />
                 ))}
-              </motion.ol>
+              </ol>
             </div>
           </section>
 
@@ -793,14 +750,8 @@ export default function Home() {
             id="about"
             className="relative scroll-mt-24 border-y border-border-soft bg-bg-secondary/55 px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
-            <motion.div
-              className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
-              variants={revealVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.18 }}
-            >
-              <div>
+            <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+              <ScrollReveal distance={34}>
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.aboutEyebrow}
                 </p>
@@ -810,37 +761,42 @@ export default function Home() {
                 <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-text-secondary md:text-xl">
                   {t.aboutBody}
                 </p>
-              </div>
+              </ScrollReveal>
 
               <div>
-                <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-accent">
-                  {t.journeyTitle}
-                </h3>
+                <ScrollReveal>
+                  <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                    {t.journeyTitle}
+                  </h3>
+                </ScrollReveal>
                 <ol className="mt-5 space-y-4">
                   {t.journey.map((item, index) => (
-                    <li
-                      key={item.label}
-                      className="grid grid-cols-[2rem_1fr] gap-3 rounded-2xl border border-border-soft bg-surface-raised p-4 shadow-soft sm:grid-cols-[2.5rem_1fr] sm:p-5"
-                    >
-                      <span className="font-serif text-lg italic text-text-muted" aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <p className="font-serif text-xl font-medium text-text-primary">
-                          {item.label}
-                        </p>
-                        <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-                          {item.meta}
-                        </p>
-                        <p className="mt-3 font-sans text-sm leading-relaxed text-text-secondary">
-                          {item.body}
-                        </p>
-                      </div>
-                    </li>
+                    <ScrollReveal as="li" key={item.label} delay={0.06 + index * 0.09}>
+                      <BorderGlow
+                        borderRadius={18}
+                        glowRadius={22}
+                        innerClassName="grid grid-cols-[2rem_1fr] gap-3 p-4 sm:grid-cols-[2.5rem_1fr] sm:p-5"
+                      >
+                        <span className="font-serif text-lg italic text-text-muted" aria-hidden="true">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div>
+                          <p className="font-serif text-xl font-medium text-text-primary">
+                            {item.label}
+                          </p>
+                          <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
+                            {item.meta}
+                          </p>
+                          <p className="mt-3 font-sans text-sm leading-relaxed text-text-secondary">
+                            {item.body}
+                          </p>
+                        </div>
+                      </BorderGlow>
+                    </ScrollReveal>
                   ))}
                 </ol>
               </div>
-            </motion.div>
+            </div>
           </section>
 
           <section
@@ -848,13 +804,7 @@ export default function Home() {
             className="relative scroll-mt-24 px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
             <div className="mx-auto w-full max-w-5xl">
-              <motion.div
-                className="text-center"
-                variants={revealVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.4 }}
-              >
+              <ScrollReveal className="text-center" distance={34}>
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.technologiesEyebrow}
                 </p>
@@ -864,17 +814,11 @@ export default function Home() {
                 <p className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-relaxed text-text-secondary md:text-base">
                   {t.technologiesSubtitle}
                 </p>
-              </motion.div>
+              </ScrollReveal>
 
-              <motion.div
-                className="mt-8 w-full"
-                variants={revealVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
-              >
+              <ScrollReveal className="mt-8 w-full" delay={0.08} from={0.97}>
                 <TechSphere language={language} />
-              </motion.div>
+              </ScrollReveal>
             </div>
           </section>
 
@@ -882,40 +826,48 @@ export default function Home() {
             id="contact"
             className="relative scroll-mt-24 px-5 pb-10 pt-16 sm:px-6 md:px-8 md:pb-14"
           >
-            <motion.div
-              className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-accent/20 bg-accent px-6 py-12 text-center shadow-lift sm:px-10 md:py-16"
-              variants={revealVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.3 }}
-            >
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-bg-primary/[0.78]">
-                {t.contactEyebrow}
-              </p>
-              <h2 className="mx-auto mt-4 max-w-3xl font-serif text-[clamp(2.3rem,5vw,4.2rem)] font-medium italic leading-tight text-bg-primary">
-                {t.contactTitle}
-              </h2>
-              <p className="mx-auto mt-5 max-w-2xl font-sans text-sm leading-relaxed text-bg-primary/[0.82] md:text-base">
-                {t.contactBody}
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a
-                  href="mailto:kosebaris279@gmail.com"
-                  className="focus-ring rounded-full border border-bg-primary bg-bg-primary px-5 py-3 font-sans text-sm font-semibold text-accent transition-colors hover:bg-transparent hover:text-bg-primary"
-                >
-                  {t.contactEmail}
-                </a>
-                <a
-                  href="https://linkedin.com/in/barisskose/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.contactLinkedIn} (${t.newTab})`}
-                  className="focus-ring rounded-full border border-bg-primary/[0.45] px-5 py-3 font-sans text-sm font-semibold text-bg-primary transition-colors hover:border-bg-primary hover:bg-bg-primary hover:text-accent"
-                >
-                  {t.contactLinkedIn} ↗
-                </a>
-              </div>
-            </motion.div>
+            <ScrollReveal className="mx-auto max-w-6xl" distance={40} from={0.975}>
+              <BorderGlow
+                surface="dark"
+                backgroundColor="var(--accent)"
+                borderRadius={32}
+                edgeSensitivity={28}
+                glowColor="214 48% 86%"
+                glowIntensity={0.85}
+                glowRadius={36}
+                coneSpread={26}
+                fillOpacity={0.45}
+                colors={["#dfe8f8", "#bccfec", "#f1e7d6"]}
+                innerClassName="px-6 py-12 text-center sm:px-10 md:py-16"
+              >
+                <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-bg-primary/[0.78]">
+                  {t.contactEyebrow}
+                </p>
+                <h2 className="mx-auto mt-4 max-w-3xl font-serif text-[clamp(2.3rem,5vw,4.2rem)] font-medium italic leading-tight text-bg-primary">
+                  {t.contactTitle}
+                </h2>
+                <p className="mx-auto mt-5 max-w-2xl font-sans text-sm leading-relaxed text-bg-primary/[0.82] md:text-base">
+                  {t.contactBody}
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-3">
+                  <a
+                    href="mailto:kosebaris279@gmail.com"
+                    className="focus-ring rounded-full border border-bg-primary bg-bg-primary px-5 py-3 font-sans text-sm font-semibold text-accent transition-colors hover:bg-transparent hover:text-bg-primary"
+                  >
+                    {t.contactEmail}
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/barisskose/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.contactLinkedIn} (${t.newTab})`}
+                    className="focus-ring rounded-full border border-bg-primary/[0.45] px-5 py-3 font-sans text-sm font-semibold text-bg-primary transition-colors hover:border-bg-primary hover:bg-bg-primary hover:text-accent"
+                  >
+                    {t.contactLinkedIn} ↗
+                  </a>
+                </div>
+              </BorderGlow>
+            </ScrollReveal>
           </section>
 
           <footer className="bg-bg-primary px-5 pb-10 pt-6 text-center md:px-8">

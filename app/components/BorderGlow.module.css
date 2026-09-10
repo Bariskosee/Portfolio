@@ -1,0 +1,283 @@
+/*
+ * Adapted from the React Bits "BorderGlow" component (reactbits.dev).
+ *
+ * The stock version paints a saturated neon mesh on a dark card. This portfolio
+ * is a warm, light, editorial surface, so the effect is retuned as a specular
+ * rim: the 1px border catches a low-chroma light where the pointer is closest
+ * to the edge, plus a soft bloom just outside the card. Colours, radius and
+ * intensity all arrive as custom properties from the component.
+ */
+
+.card {
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 34;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 18);
+  --border-radius: 24px;
+  --glow-padding: 26px;
+  --cone-spread: 22;
+  --fill-opacity: 0.28;
+  --card-bg: var(--bg-surface);
+  --glow-border: var(--border-soft);
+  --glow-border-hover: var(--border-strong);
+  --glow-shadow: var(--shadow-card);
+  --glow-shadow-hover: var(--shadow-card-hover);
+  --glow-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Narrow wedge aimed at the pointer — reveals the mesh border. */
+  --cone-mask: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+  /* Wider wedge, so the outer bloom falls off more gently than the rim. */
+  --bloom-mask: conic-gradient(
+    from var(--cursor-angle) at center,
+    black 2.5%,
+    transparent 10%,
+    transparent 90%,
+    black 97.5%
+  );
+
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  overflow: visible;
+  border: 1px solid var(--glow-border);
+  border-radius: var(--border-radius);
+  background: var(--card-bg);
+  box-shadow: var(--glow-shadow);
+  /* Promotes the card so the masked layers composite on their own surface. */
+  transform: translate3d(0, 0, 0.01px);
+  transition:
+    border-color 260ms var(--glow-ease),
+    box-shadow 320ms var(--glow-ease);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--glow-border-hover);
+  box-shadow: var(--glow-shadow-hover);
+}
+
+.card::before,
+.card::after,
+.card > .edgeLight {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 240ms ease-out;
+}
+
+.card:not(:hover):not(:focus-within):not(.sweeping)::before,
+.card:not(:hover):not(:focus-within):not(.sweeping)::after,
+.card:not(:hover):not(:focus-within):not(.sweeping) > .edgeLight {
+  opacity: 0;
+  transition: opacity 620ms ease-in-out;
+}
+
+/*
+ * While the intro sweep runs, opacity is driven frame by frame from the
+ * proximity variable, so the resting transition would only lag behind it.
+ */
+.sweeping::before,
+.sweeping::after,
+.sweeping > .edgeLight {
+  transition: none;
+}
+
+/* Mesh-gradient border, revealed through a cone aimed at the pointer. */
+.card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg) 0 100%) padding-box,
+    linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,
+    var(--gradient-one) border-box,
+    var(--gradient-two) border-box,
+    var(--gradient-three) border-box,
+    var(--gradient-four) border-box,
+    var(--gradient-five) border-box,
+    var(--gradient-six) border-box,
+    var(--gradient-seven) border-box,
+    var(--gradient-base) border-box;
+
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+
+  -webkit-mask-image: var(--cone-mask);
+  mask-image: var(--cone-mask);
+}
+
+/* Interior wash near the lit edge. Dark surfaces only — see .light below. */
+.card::after {
+  border: 1px solid transparent;
+  background:
+    var(--gradient-one) padding-box,
+    var(--gradient-two) padding-box,
+    var(--gradient-three) padding-box,
+    var(--gradient-four) padding-box,
+    var(--gradient-five) padding-box,
+    var(--gradient-six) padding-box,
+    var(--gradient-seven) padding-box,
+    var(--gradient-base) padding-box;
+
+  mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  mask-composite: subtract, add, add, add, add, add;
+
+  opacity: calc(
+    var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity))
+  );
+}
+
+/* Outer bloom, sitting just beyond the card bounds. */
+.card > .edgeLight {
+  inset: calc(var(--glow-padding) * -1);
+  /* Above .inner: a specular highlight sits on the surface, not under it, so
+     the rim stays visible across opaque content such as a card thumbnail. */
+  z-index: 2;
+
+  -webkit-mask-image: var(--bloom-mask);
+  mask-image: var(--bloom-mask);
+
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+}
+
+.card > .edgeLight::before {
+  content: "";
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color),
+    inset 0 0 1px 0 var(--glow-color-60),
+    inset 0 0 3px 0 var(--glow-color-50),
+    inset 0 0 6px 0 var(--glow-color-40),
+    inset 0 0 15px 0 var(--glow-color-30),
+    inset 0 0 25px 2px var(--glow-color-20),
+    inset 0 0 50px 2px var(--glow-color-10),
+    0 0 1px 0 var(--glow-color-60),
+    0 0 3px 0 var(--glow-color-50),
+    0 0 6px 0 var(--glow-color-40),
+    0 0 15px 0 var(--glow-color-30),
+    0 0 25px 2px var(--glow-color-20),
+    0 0 50px 2px var(--glow-color-10);
+}
+
+/* ── Surfaces ──────────────────────────────────────────────────── */
+
+/*
+ * On cream the interior wash only muddies the card, and `plus-lighter` blows
+ * the bloom out to white, so the light surface keeps the rim and drops both.
+ */
+.light::after {
+  display: none;
+}
+
+.light > .edgeLight {
+  mix-blend-mode: normal;
+}
+
+/*
+ * A dark rim on a near-white card only needs a hairline and a short falloff;
+ * the wide inset layers of the dark preset would read as a dirty vignette.
+ * Outside the card the same colour lands as a directional shadow, which is
+ * what a "glow" means on a light surface.
+ */
+.light > .edgeLight::before {
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color),
+    inset 0 0 2px 0 var(--glow-color-50),
+    inset 0 0 6px 0 var(--glow-color-30),
+    inset 0 0 14px 0 var(--glow-color-20),
+    0 0 2px 0 var(--glow-color-50),
+    0 0 6px 0 var(--glow-color-40),
+    0 0 16px 0 var(--glow-color-30),
+    0 0 30px 2px var(--glow-color-20),
+    0 0 60px 4px var(--glow-color-10);
+}
+
+.dark {
+  --glow-border: rgb(255 255 255 / 16%);
+  --glow-border-hover: rgb(255 255 255 / 30%);
+  --glow-shadow: var(--shadow-lift);
+  --glow-shadow-hover: 0 22px 46px rgba(17, 24, 39, 0.22);
+}
+
+.dark::after {
+  mix-blend-mode: soft-light;
+}
+
+.dark > .edgeLight {
+  mix-blend-mode: plus-lighter;
+}
+
+/* ── Keyboard focus ────────────────────────────────────────────── */
+
+/*
+ * There is no pointer to track, so the cone masks are dropped and the rim
+ * lights evenly all the way around.
+ */
+.card:focus-within:not(:hover) {
+  --edge-proximity: 100;
+}
+
+.card:focus-within:not(:hover)::before,
+.card:focus-within:not(:hover) > .edgeLight {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.card:focus-within:not(:hover)::after {
+  opacity: 0;
+}
+
+/* ── Content ───────────────────────────────────────────────────── */
+
+/*
+ * Deliberately sets no `display`: consumers pick their own layout through
+ * `innerClassName` without fighting this (unlayered) stylesheet.
+ */
+.inner {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  border-radius: inherit;
+}
+
+/* ── Opt-outs ──────────────────────────────────────────────────── */
+
+/* Without a real pointer the glow can only stick after a tap. */
+@media (hover: none) {
+  .card::before,
+  .card::after,
+  .card > .edgeLight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    --edge-proximity: 100;
+  }
+
+  .card::after {
+    display: none;
+  }
+
+  .card::before,
+  .card > .edgeLight {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
