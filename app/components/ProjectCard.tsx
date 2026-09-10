@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useCallback, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import BorderGlow from "./BorderGlow";
 import ScrollReveal from "./ScrollReveal";
 
@@ -289,6 +289,13 @@ function ProjectLink({ href, label, ariaLabel, externalHint, github = false }: P
   );
 }
 
+/**
+ * Per-column drift, in pixels, across a card's pass through the viewport.
+ * Neighbouring columns differ so the row reads with depth; the middle column
+ * leads because it carries the most visual weight.
+ */
+const PARALLAX = [0, -34, -16] as const;
+
 // ── Card ────────────────────────────────────────────────────────
 
 export default function ProjectCard({
@@ -297,6 +304,18 @@ export default function ProjectCard({
   reducedMotion,
   language = "EN",
 }: ProjectCardProps) {
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const setThumbRef = useCallback((node: HTMLDivElement | null) => {
+    thumbRef.current = node;
+  }, []);
+  // The preview eases out of a slight zoom as the card crosses the viewport,
+  // the way a still frame settles on an Apple product page.
+  const { scrollYProgress: thumbProgress } = useScroll({
+    target: thumbRef,
+    offset: ["start end", "end start"],
+  });
+  const thumbZoom = useTransform(thumbProgress, [0, 0.5, 1], [1.06, 1, 1.04]);
+
   const [hovered, setHovered] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const Thumb = THUMBS[index % THUMBS.length] ?? ArchThumb;
@@ -307,7 +326,13 @@ export default function ProjectCard({
   const hasEvidence = Boolean(project.contribution || project.outcome || project.metricSource);
 
   return (
-    <ScrollReveal className="h-full" delay={index * 0.08} distance={30} from={0.985}>
+    <ScrollReveal
+      className="h-full"
+      delay={index * 0.08}
+      distance={30}
+      from={0.985}
+      parallax={PARALLAX[index % PARALLAX.length]}
+    >
       <motion.article
         onHoverStart={() => setHovered(true)}
         onHoverEnd={() => setHovered(false)}
@@ -367,6 +392,7 @@ export default function ProjectCard({
           >
             {/* 16:9 thumbnail */}
             <div
+              ref={setThumbRef}
               style={{
                 aspectRatio: "16/9",
                 overflow: "hidden",
@@ -376,23 +402,31 @@ export default function ProjectCard({
               }}
             >
               <motion.div
-                style={{ width: "100%", height: "100%" }}
-                animate={{ scale: active && !reducedMotion ? 1.04 : 1 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  ...(reducedMotion ? null : { scale: thumbZoom }),
+                }}
               >
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt ?? t.previewAlt(project.title)}
-                    fill
-                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 365px"
-                    style={{ objectFit: "cover" }}
-                  />
-                ) : (
-                  <div aria-hidden="true" style={{ width: "100%", height: "100%" }}>
-                    <Thumb />
-                  </div>
-                )}
+                <motion.div
+                  style={{ width: "100%", height: "100%" }}
+                  animate={{ scale: active && !reducedMotion ? 1.03 : 1 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ?? t.previewAlt(project.title)}
+                      fill
+                      sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 365px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <div aria-hidden="true" style={{ width: "100%", height: "100%" }}>
+                      <Thumb />
+                    </div>
+                  )}
+                </motion.div>
               </motion.div>
               {/* tag pill */}
               <div

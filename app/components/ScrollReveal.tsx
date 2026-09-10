@@ -26,6 +26,12 @@ export interface ScrollRevealProps {
   delay?: number;
   /** Scale up from this value. Leave at 1 for text, which renders poorly mid-scale. */
   from?: number;
+  /**
+   * Pixels of drift across the element's whole journey through the viewport,
+   * on top of the entrance. Negative rises faster than the scroll, positive
+   * lags behind it; differing values between neighbours read as depth.
+   */
+  parallax?: number;
 }
 
 /** Portion of the range each element takes to resolve, leaving room for stagger. */
@@ -39,6 +45,7 @@ export default function ScrollReveal({
   distance = 26,
   delay = 0,
   from = 1,
+  parallax = 0,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = !!useReducedMotion();
@@ -55,9 +62,18 @@ export default function ScrollReveal({
     offset: ["start end", "start 58%"],
   });
 
+  // A second, much longer range: the element's full pass through the viewport,
+  // which is what a parallax offset should track rather than the entrance.
+  const { scrollYProgress: passProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
   const range: [number, number] = [delay, Math.min(delay + SETTLE, 1)];
   const opacity = useTransform(scrollYProgress, range, [0, 1]);
-  const y = useTransform(scrollYProgress, range, [distance, 0]);
+  const entrance = useTransform(scrollYProgress, range, [distance, 0]);
+  const drift = useTransform(passProgress, [0, 1], [0, parallax]);
+  const y = useTransform<number, number>([entrance, drift], ([a, b]) => a + b);
   const scale = useTransform(scrollYProgress, range, [from, 1]);
 
   const motionStyle: MotionStyle = reduceMotion

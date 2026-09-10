@@ -1,14 +1,23 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
 import MatrixName from "./components/MatrixName";
 import { TechSphere } from "./components/TechSphere";
 import WhoamiCard from "./components/WhoamiCard";
 import ProjectCard, { type ProjectCardData } from "./components/ProjectCard";
 import BorderGlow from "./components/BorderGlow";
 import ScrollReveal from "./components/ScrollReveal";
+import ScrollAtmosphere from "./components/ScrollAtmosphere";
+import RevealHeading from "./components/RevealHeading";
 import ExperienceCard, { type ExperienceCardData } from "./components/ExperienceCard";
 
 const ParticleFloor = dynamic(() => import("./components/ParticleFloor"), {
@@ -379,6 +388,10 @@ export default function Home() {
     getServerLanguageSnapshot,
   );
   const [scrolled, setScrolled] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const setHeroRef = useCallback((node: HTMLElement | null) => {
+    heroRef.current = node;
+  }, []);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = !!useReducedMotion();
@@ -422,6 +435,18 @@ export default function Home() {
     window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
   };
 
+  // The hero's own scroll range: from resting at the top to fully scrolled past.
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  // Tuned over the hero's visible travel, the first viewport of scrolling. The
+  // fade carries on past that point, which never shows because the hero has
+  // already left the screen; the lift and scale clamp at their end values.
+  const heroOpacity = useTransform(heroProgress, [0, 1], [1, 0.55]);
+  const heroScale = useTransform(heroProgress, [0, 1], [1, 0.93]);
+  const heroLift = useTransform(heroProgress, [0, 1], [0, -70]);
+
   const heroVariants: Variants = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
     show: {
@@ -450,6 +475,8 @@ export default function Home() {
       >
         {t.skipToContent}
       </a>
+
+      <ScrollAtmosphere />
 
       <div
         className="pointer-events-none fixed inset-x-0 bottom-0 z-0"
@@ -579,11 +606,23 @@ export default function Home() {
 
         <main id="main-content">
           <section
+            ref={setHeroRef}
             id="home"
             className="relative flex items-start px-5 pb-16 pt-28 sm:px-6 md:px-8 md:pb-20 md:pt-32 lg:min-h-[100svh] lg:items-center"
           >
+            {/* Two layers on purpose: a scroll-linked style and a variant cannot
+                share a property, or the variant's initial value is never
+                overwritten. Outer carries the departure, inner the arrival. */}
             <motion.div
-              className="mx-auto flex w-full max-w-4xl flex-col items-center text-center"
+              className="mx-auto w-full max-w-4xl"
+              style={
+                reduceMotion
+                  ? undefined
+                  : { opacity: heroOpacity, scale: heroScale, y: heroLift }
+              }
+            >
+            <motion.div
+              className="flex w-full flex-col items-center text-center"
               variants={heroVariants}
               initial="hidden"
               animate="show"
@@ -664,6 +703,7 @@ export default function Home() {
                 </motion.a>
               </div>
             </motion.div>
+            </motion.div>
           </section>
 
           <section
@@ -675,9 +715,10 @@ export default function Home() {
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.projectsEyebrow}
                 </p>
-                <h2 className="font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary">
-                  {t.projectsTitle}
-                </h2>
+                <RevealHeading
+                  text={t.projectsTitle}
+                  className="font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary"
+                />
                 <p className="max-w-2xl font-sans text-sm leading-relaxed text-text-secondary md:text-base">
                   {t.projectsSubtitle}
                 </p>
@@ -715,19 +756,18 @@ export default function Home() {
           <section
             id="experience"
             aria-labelledby="experience-title"
-            className="relative scroll-mt-24 border-t border-border-soft px-5 py-20 sm:px-6 md:px-8 md:py-28"
+            className="relative scroll-mt-24 px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
             <div className="mx-auto w-full max-w-6xl">
               <ScrollReveal className="flex flex-col gap-3" distance={34}>
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.experienceEyebrow}
                 </p>
-                <h2
+                <RevealHeading
                   id="experience-title"
+                  text={t.experienceTitle}
                   className="font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary"
-                >
-                  {t.experienceTitle}
-                </h2>
+                />
                 <p className="max-w-2xl font-sans text-sm leading-relaxed text-text-secondary md:text-base">
                   {t.experienceSubtitle}
                 </p>
@@ -748,16 +788,17 @@ export default function Home() {
 
           <section
             id="about"
-            className="relative scroll-mt-24 border-y border-border-soft bg-bg-secondary/55 px-5 py-20 sm:px-6 md:px-8 md:py-28"
+            className="section-veil relative scroll-mt-24 px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
-            <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <ScrollReveal distance={34}>
+            <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+              <ScrollReveal distance={34} className="lg:sticky lg:top-32">
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.aboutEyebrow}
                 </p>
-                <h2 className="mt-3 font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary">
-                  {t.aboutTitle}
-                </h2>
+                <RevealHeading
+                  text={t.aboutTitle}
+                  className="mt-3 font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary"
+                />
                 <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-text-secondary md:text-xl">
                   {t.aboutBody}
                 </p>
@@ -808,9 +849,10 @@ export default function Home() {
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted">
                   {t.technologiesEyebrow}
                 </p>
-                <h2 className="mt-3 font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary">
-                  {t.technologiesTitle}
-                </h2>
+                <RevealHeading
+                  text={t.technologiesTitle}
+                  className="mt-3 font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-medium italic leading-tight text-text-primary"
+                />
                 <p className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-relaxed text-text-secondary md:text-base">
                   {t.technologiesSubtitle}
                 </p>

@@ -30,7 +30,7 @@ export default function ExperienceCard({
   const titleId = `experience-${experience.year}-${index}-title`;
 
   return (
-    <ScrollReveal as="li" delay={index * 0.08} distance={32}>
+    <ScrollReveal as="li" delay={index * 0.08} distance={32} parallax={index % 2 === 0 ? -18 : -6}>
       <motion.div
         whileHover={reducedMotion ? undefined : { y: -4 }}
         transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
