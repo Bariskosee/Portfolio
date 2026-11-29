@@ -221,11 +221,11 @@
   box-shadow: var(--shadow-retro);
 }
 
+/* Plain ground only: gradients on body propagate to the root canvas and tile
+   once per viewport height, which drew hard seams down the page. The soft
+   light now lives in ScrollAtmosphere, a fixed layer that never tiles. */
 body {
-  background:
-    radial-gradient(circle at 16% 0%, rgba(197, 211, 230, 0.28), transparent 44%),
-    radial-gradient(circle at 82% 18%, rgba(138, 162, 198, 0.11), transparent 36%),
-    var(--bg-primary);
+  background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: clip;
 }

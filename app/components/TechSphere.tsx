@@ -1,95 +1,130 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  siPython, siTypescript, siReact, siNextdotjs, siApachekafka,
-  siDocker, siFastapi, siRedis, siPytorch, siOpenjdk, siSpring,
-  siPostgresql, siLinux, siGit, siNodedotjs,
+  siPython, siPytorch, siScikitlearn, siHuggingface, siFastapi, siApachekafka,
+  siDocker, siPostgresql, siRedis, siSupabase, siTypescript, siNextdotjs,
+  siReact, siOpenjdk, siSpring, siSwift, siGit,
 } from "simple-icons";
 
-type SimpleIcon = { path: string };
-
-const TECHS: {
-  name: string;
-  icon: SimpleIcon;
-  color: string;
-  textColor: string;
-  mark: string;
-}[] = [
-  { name: "Python",     mark: "Py", icon: siPython,      color: "#3776ab", textColor: "#ffffff" },
-  { name: "TypeScript", mark: "TS", icon: siTypescript,   color: "#3178c6", textColor: "#ffffff" },
-  { name: "React",      mark: "Re", icon: siReact,        color: "#61dafb", textColor: "#10212a" },
-  { name: "Next.js",    mark: "N",  icon: siNextdotjs,    color: "#111111", textColor: "#ffffff" },
-  { name: "Kafka",      mark: "Kf", icon: siApachekafka,  color: "#2f2f35", textColor: "#ffffff" },
-  { name: "Docker",     mark: "Do", icon: siDocker,        color: "#2496ed", textColor: "#ffffff" },
-  { name: "FastAPI",    mark: "Fa", icon: siFastapi,       color: "#009688", textColor: "#ffffff" },
-  { name: "Redis",      mark: "Rd", icon: siRedis,         color: "#dc382d", textColor: "#ffffff" },
-  { name: "PyTorch",    mark: "Pt", icon: siPytorch,       color: "#ee4c2c", textColor: "#ffffff" },
-  { name: "Java",       mark: "Ja", icon: siOpenjdk,       color: "#e76f00", textColor: "#ffffff" },
-  { name: "Spring",     mark: "Sp", icon: siSpring,        color: "#6db33f", textColor: "#10212a" },
-  { name: "PostgreSQL", mark: "Pg", icon: siPostgresql,    color: "#336791", textColor: "#ffffff" },
-  { name: "Linux",      mark: "Ln", icon: siLinux,         color: "#f4c542", textColor: "#1b1b1b" },
-  { name: "Git",        mark: "Gt", icon: siGit,           color: "#f05032", textColor: "#ffffff" },
-  { name: "Node.js",    mark: "Nd", icon: siNodedotjs,     color: "#5fa04e", textColor: "#10212a" },
-];
-
 type Language = "EN" | "TR";
+type CategoryId = "ai" | "data" | "systems" | "product";
 
-const TECH_CATEGORIES = [
-  {
-    id: "backend",
-    label: { EN: "Backend", TR: "Backend" },
-    techIndexes: [6, 9, 10, 14],
-  },
-  {
-    id: "data-ml",
-    label: { EN: "Data & ML", TR: "Veri & ML" },
-    techIndexes: [0, 8, 11],
-  },
-  {
-    id: "frontend",
-    label: { EN: "Frontend", TR: "Frontend" },
-    techIndexes: [1, 2, 3],
-  },
-  {
-    id: "infrastructure",
-    label: { EN: "Infrastructure", TR: "Altyapı" },
-    techIndexes: [4, 5, 7, 12, 13],
-  },
-] as const;
-
-interface Orbit {
-  cx: number; cy: number;
-  ax: number; ay: number;
-  fx: number; fy: number;
-  phase: number; phaseY: number;
-  z: number;
+interface Tech {
+  name: string;
+  /** Brand mark drawn on the sphere; concept skills without one only appear as chips. */
+  icon?: { path: string; hex: string };
+  categories: readonly CategoryId[];
 }
 
-function genOrbits(count: number): Orbit[] {
-  const phi = (1 + Math.sqrt(5)) / 2;
+const TECHS: readonly Tech[] = [
+  { name: "PyTorch", icon: siPytorch, categories: ["ai"] },
+  { name: "scikit-learn", icon: siScikitlearn, categories: ["ai", "data"] },
+  { name: "Sentence Transformers", icon: siHuggingface, categories: ["ai"] },
+  { name: "NLP", categories: ["ai"] },
+  { name: "RAG", categories: ["ai"] },
+  { name: "Multi-Agent Systems", categories: ["ai"] },
+  { name: "Python", icon: siPython, categories: ["ai", "data"] },
+  { name: "PostgreSQL", icon: siPostgresql, categories: ["data"] },
+  { name: "Supabase · PostGIS", icon: siSupabase, categories: ["data"] },
+  { name: "Redis", icon: siRedis, categories: ["data", "systems"] },
+  { name: "EDA & Feature Engineering", categories: ["data"] },
+  { name: "FastAPI", icon: siFastapi, categories: ["systems"] },
+  { name: "Kafka", icon: siApachekafka, categories: ["systems"] },
+  { name: "Docker", icon: siDocker, categories: ["systems"] },
+  { name: "Java · Spring Boot", icon: siSpring, categories: ["systems"] },
+  { name: "Java", icon: siOpenjdk, categories: ["systems"] },
+  { name: "Git", icon: siGit, categories: ["systems"] },
+  { name: "TypeScript", icon: siTypescript, categories: ["product"] },
+  { name: "Next.js", icon: siNextdotjs, categories: ["product"] },
+  { name: "React", icon: siReact, categories: ["product"] },
+  { name: "Swift · SwiftUI", icon: siSwift, categories: ["product"] },
+];
+
+const CATEGORIES: readonly {
+  id: CategoryId;
+  label: Record<Language, string>;
+  blurb: Record<Language, string>;
+  items: readonly string[];
+}[] = [
+  {
+    id: "ai",
+    label: { EN: "AI & Machine Learning", TR: "Yapay Zekâ & Makine Öğrenmesi" },
+    blurb: {
+      EN: "Language models, retrieval and agents, from prototype to evaluation.",
+      TR: "Dil modelleri, erişim ve ajanlar; prototipten değerlendirmeye.",
+    },
+    items: ["PyTorch", "scikit-learn", "Sentence Transformers", "NLP", "RAG", "Multi-Agent Systems"],
+  },
+  {
+    id: "data",
+    label: { EN: "Data & Evaluation", TR: "Veri & Değerlendirme" },
+    blurb: { EN: "Preparing data and measuring what a model does.", TR: "Veriyi hazırlamak, modelin ne yaptığını ölçmek." },
+    items: ["Python", "EDA & Feature Engineering", "PostgreSQL", "Supabase · PostGIS", "Redis"],
+  },
+  {
+    id: "systems",
+    label: { EN: "Backend & Systems", TR: "Backend & Sistemler" },
+    blurb: { EN: "Serving models reliably at scale.", TR: "Modelleri ölçekte güvenilir biçimde sunmak." },
+    items: ["FastAPI", "Kafka", "Docker", "Java · Spring Boot", "Git"],
+  },
+  {
+    id: "product",
+    label: { EN: "Web & Mobile", TR: "Web & Mobil" },
+    blurb: { EN: "Interfaces that put AI in people's hands.", TR: "Yapay zekâyı insanların eline ulaştıran arayüzler." },
+    items: ["TypeScript", "Next.js", "React", "Swift · SwiftUI"],
+  },
+];
+
+const CONCEPT_COLOR = "#6C5CE7";
+const NODES = TECHS.filter((tech) => tech.icon);
+const TECH_BY_NAME = new Map(TECHS.map((tech) => [tech.name, tech]));
+
+/** Very dark brand marks read better as the site's ink than as pure black. */
+function brandColor(hex: string) {
+  return hex === "000000" || hex === "231F20" || hex === "1C2024" ? "#1a1d2e" : `#${hex}`;
+}
+
+interface Vec3 { x: number; y: number; z: number }
+
+/** Evenly spread points on a unit sphere (Fibonacci lattice). */
+function fibonacciSphere(count: number): Vec3[] {
+  const golden = Math.PI * (3 - Math.sqrt(5));
   return Array.from({ length: count }, (_, i) => {
-    const angle = i * phi * 2 * Math.PI;
-    const r = 0.1 + (i % 3) * 0.22;
-    return {
-      cx: Math.cos(angle) * r * 0.6,
-      cy: Math.sin(angle) * r * 0.55,
-      ax: 0.08 + (i % 4) * 0.03,
-      ay: 0.06 + (i % 3) * 0.03,
-      fx: 1 + (i % 3) * 0.17,
-      fy: 1 + ((i + 1) % 5) * 0.13,
-      phase: (i / count) * Math.PI * 2,
-      phaseY: (i / count) * Math.PI * 3.1,
-      z: 0.3 + (i % 5) * 0.14,
-    };
+    const y = 1 - (i / (count - 1)) * 2;
+    const r = Math.sqrt(1 - y * y);
+    const theta = golden * i;
+    return { x: Math.cos(theta) * r, y, z: Math.sin(theta) * r };
   });
 }
 
-const ORBITS = genOrbits(TECHS.length);
-const ICON_SIZE = 46;
+const POINTS = fibonacciSphere(NODES.length);
 
-function makeSvgImage(tech: (typeof TECHS)[number]): HTMLImageElement {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${tech.textColor}" d="${tech.icon.path}"/></svg>`;
+/** Each node links to its three nearest neighbours, like a sparse neural mesh. */
+const EDGES: [number, number][] = (() => {
+  const seen = new Set<string>();
+  const edges: [number, number][] = [];
+  POINTS.forEach((p, i) => {
+    POINTS.map((q, j) => ({ j, d: (p.x - q.x) ** 2 + (p.y - q.y) ** 2 + (p.z - q.z) ** 2 }))
+      .filter(({ j }) => j !== i)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3)
+      .forEach(({ j }) => {
+        const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          edges.push(i < j ? [i, j] : [j, i]);
+        }
+      });
+  });
+  return edges;
+})();
+
+interface Pulse { edge: number; start: number; duration: number; reverse: boolean }
+
+function makeIcon(tech: Tech): HTMLImageElement | null {
+  if (!tech.icon) return null;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${brandColor(tech.icon.hex)}" d="${tech.icon.path}"/></svg>`;
   const img = new Image();
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   return img;
@@ -102,274 +137,359 @@ interface TechSphereProps {
 export function TechSphere({ language = "TR" }: TechSphereProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [focus, setFocus] = useState<CategoryId | null>(null);
+  const focusRef = useRef<CategoryId | null>(null);
+
+  useEffect(() => {
+    focusRef.current = focus;
+  }, [focus]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
-    const canvasElement: HTMLCanvasElement = canvas;
-    const containerElement: HTMLDivElement = container;
-
-    const ctxNullable = canvasElement.getContext("2d");
-    if (!ctxNullable) return;
-    const ctx = ctxNullable;
+    const ctxOrNull = canvas.getContext("2d");
+    if (!ctxOrNull) return;
+    const ctx = ctxOrNull;
+    const canvasEl = canvas;
+    const containerEl = container;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const initialRect = containerElement.getBoundingClientRect();
-
+    let reduced = motionQuery.matches;
     let dpr = window.devicePixelRatio || 1;
     let width = 0;
     let height = 0;
-    let animationFrame: number | null = null;
-    let previousTimestamp: number | null = null;
-    let elapsed = 0;
-    let prefersReducedMotion = motionQuery.matches;
-    let isDocumentVisible = !document.hidden;
-    let isInViewport =
-      initialRect.bottom > 0 &&
-      initialRect.right > 0 &&
-      initialRect.top < window.innerHeight &&
-      initialRect.left < window.innerWidth;
+    let frame: number | null = null;
+    let last: number | null = null;
+    let time = 0;
+    let visible = !document.hidden;
+    let inView = false;
+    let nextPulse = 0;
+    const pulses: Pulse[] = [];
+    // Pointer steers the sphere a little; both values ease toward their targets.
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    // Per-node emphasis eases between dimmed and lit as categories are hovered.
+    const emphasis = NODES.map(() => 1);
 
-    const iconImgs = TECHS.map(makeSvgImage);
+    const icons = NODES.map(makeIcon);
 
-    function drawBadge(
-      x: number,
-      y: number,
-      size: number,
-      techIndex: number,
-    ) {
-      const tech = TECHS[techIndex];
-      const radius = size * 0.24;
+    function project(p: Vec3, rotY: number, rotX: number) {
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const x1 = p.x * cosY - p.z * sinY;
+      const z1 = p.x * sinY + p.z * cosY;
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const y2 = p.y * cosX - z1 * sinX;
+      const z2 = p.y * sinX + z1 * cosX;
+      const radius = Math.min(width * 0.36, height * 0.4);
+      const camera = 3;
+      const scale = camera / (camera - z2);
+      return {
+        x: width / 2 + x1 * radius * scale,
+        y: height / 2 + y2 * radius * scale,
+        z: z2,
+        scale,
+        depth: (z2 + 1) / 2,
+      };
+    }
+
+    function drawBadge(x: number, y: number, size: number, index: number, alpha: number) {
       const half = size / 2;
-
       ctx.save();
+      ctx.globalAlpha = alpha;
       ctx.translate(x, y);
-
-      ctx.fillStyle = tech.color;
+      ctx.shadowColor = "rgba(17, 24, 39, 0.16)";
+      ctx.shadowBlur = size * 0.35;
+      ctx.shadowOffsetY = size * 0.1;
+      ctx.fillStyle = "rgba(252, 252, 249, 0.97)";
       ctx.beginPath();
-      ctx.roundRect(-half, -half, size, size, radius);
+      ctx.roundRect(-half, -half, size, size, size * 0.28);
       ctx.fill();
-
-      ctx.strokeStyle = "rgba(252,252,249,0.72)";
-      ctx.lineWidth = Math.max(1, size * 0.035);
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "rgba(19, 26, 39, 0.08)";
+      ctx.lineWidth = 1;
       ctx.stroke();
-
-      const img = iconImgs[techIndex];
-      const iconSize = size * 0.62;
-      if (img.complete && img.naturalWidth > 0) {
+      const img = icons[index];
+      if (img && img.complete && img.naturalWidth > 0) {
+        const iconSize = size * 0.54;
         ctx.drawImage(img, -iconSize / 2, -iconSize / 2, iconSize, iconSize);
-      } else {
-        ctx.fillStyle = tech.textColor;
-        ctx.font = `700 ${Math.max(11, size * 0.38)}px Geist, system-ui, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(tech.mark, 0, 1);
       }
-
       ctx.restore();
     }
 
-    function drawFrame(elapsedSeconds: number) {
+    function draw(seconds: number, dt: number) {
       if (width <= 0 || height <= 0) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
 
-      ctx.clearRect(0, 0, canvasElement.width, canvasElement.height);
-      ctx.save();
-      ctx.scale(dpr, dpr);
+      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 3);
+      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 3);
+      const rotY = seconds * 0.16 + pointer.x * 0.55;
+      const rotX = -0.32 + pointer.y * 0.3;
 
-      const cx = width / 2;
-      const cy = height / 2;
-      const rx = width * 0.38;
-      const ry = height * 0.42;
-
-      const positions = ORBITS.map((o, i) => {
-        const t = elapsedSeconds * 0.38;
-        const x = cx + o.cx * width * 0.4 + Math.sin(t * o.fx + o.phase) * rx * o.ax * 3.2;
-        const y = cy + o.cy * height * 0.4 + Math.cos(t * o.fy + o.phaseY) * ry * o.ay * 3.2;
-        const depth = 0.55 + Math.sin(elapsedSeconds * 0.15 + o.phase) * 0.25 + o.z * 0.2;
-        return { x, y, depth, i };
+      const active = focusRef.current;
+      NODES.forEach((tech, i) => {
+        const target = !active || tech.categories.includes(active) ? 1 : 0.06;
+        emphasis[i] += (target - emphasis[i]) * Math.min(1, dt * 8);
       });
 
-      const sorted = [...positions].sort((a, b) => a.depth - b.depth);
+      const projected = POINTS.map((p) => project(p, rotY, rotX));
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.min(width * 0.36, height * 0.4);
 
-      for (let a = 0; a < sorted.length; a++) {
-        for (let b = a + 1; b < sorted.length; b++) {
-          const pa = sorted[a];
-          const pb = sorted[b];
-          const dx = pa.x - pb.x;
-          const dy = pa.y - pb.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = width * 0.22;
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.09;
-            ctx.beginPath();
-            ctx.moveTo(pa.x, pa.y);
-            ctx.lineTo(pb.x, pb.y);
-            ctx.strokeStyle = `rgba(19,26,39,${alpha})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
+      // Breathing core: the "model" every tool feeds into.
+      const breath = 0.85 + Math.sin(seconds * 1.4) * 0.15;
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 0.75 * breath);
+      core.addColorStop(0, "rgba(108, 92, 231, 0.20)");
+      core.addColorStop(0.45, "rgba(108, 92, 231, 0.07)");
+      core.addColorStop(1, "rgba(108, 92, 231, 0)");
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.75 * breath, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Faint orbit ring for structure.
+      ctx.strokeStyle = "rgba(32, 40, 55, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * 1.08, radius * 0.34, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Synapses.
+      EDGES.forEach(([a, b]) => {
+        const pa = projected[a];
+        const pb = projected[b];
+        const depth = (pa.depth + pb.depth) / 2;
+        const lit = Math.min(emphasis[a], emphasis[b]);
+        ctx.strokeStyle =
+          active && lit > 0.6
+            ? `rgba(108, 92, 231, ${0.18 + depth * 0.3})`
+            : `rgba(32, 40, 55, ${(0.04 + depth * 0.1) * (0.4 + lit * 0.6)})`;
+        ctx.lineWidth = 0.6 + depth * 0.8;
+        ctx.beginPath();
+        ctx.moveTo(pa.x, pa.y);
+        ctx.lineTo(pb.x, pb.y);
+        ctx.stroke();
+      });
+
+      // Signals firing along synapses.
+      if (!reduced && seconds >= nextPulse) {
+        const candidates = active
+          ? EDGES.map((_, i) => i).filter((i) => emphasis[EDGES[i][0]] > 0.6 && emphasis[EDGES[i][1]] > 0.6)
+          : EDGES.map((_, i) => i);
+        if (candidates.length > 0) {
+          pulses.push({
+            edge: candidates[Math.floor(Math.random() * candidates.length)],
+            start: seconds,
+            duration: 0.9 + Math.random() * 0.6,
+            reverse: Math.random() > 0.5,
+          });
         }
+        nextPulse = seconds + (active ? 0.09 : 0.16);
+      }
+      for (let k = pulses.length - 1; k >= 0; k--) {
+        const pulse = pulses[k];
+        const t = (seconds - pulse.start) / pulse.duration;
+        if (t >= 1) {
+          pulses.splice(k, 1);
+          continue;
+        }
+        const [a, b] = EDGES[pulse.edge];
+        const from = projected[pulse.reverse ? b : a];
+        const to = projected[pulse.reverse ? a : b];
+        const eased = t * t * (3 - 2 * t);
+        const px = from.x + (to.x - from.x) * eased;
+        const py = from.y + (to.y - from.y) * eased;
+        const depth = from.depth + (to.depth - from.depth) * eased;
+        const fade = Math.sin(Math.PI * t);
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, 9);
+        glow.addColorStop(0, `rgba(142, 128, 242, ${0.85 * fade * (0.4 + depth * 0.6)})`);
+        glow.addColorStop(1, "rgba(142, 128, 242, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(px, py, 9, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      for (const pos of sorted) {
-        const { x, y, depth, i } = pos;
-        const size = ICON_SIZE * depth;
-        const opacity = 0.45 + depth * 0.55;
-
-        ctx.globalAlpha = opacity;
-        drawBadge(x, y, size, i);
-        ctx.globalAlpha = 1;
-      }
-
-      ctx.restore();
+      // Nodes, back to front.
+      projected
+        .map((p, i) => ({ ...p, i }))
+        .sort((a, b) => a.z - b.z)
+        .forEach((p) => {
+          const size = 46 * p.scale * (0.78 + p.depth * 0.22) * (0.9 + emphasis[p.i] * 0.1);
+          const alpha = (0.28 + p.depth * 0.72) * (0.12 + emphasis[p.i] * 0.88);
+          drawBadge(p.x, p.y, size, p.i, alpha);
+        });
     }
 
-    function canAnimate() {
-      return !prefersReducedMotion && isInViewport && isDocumentVisible;
-    }
+    const canAnimate = () => !reduced && inView && visible;
 
-    function stopAnimation() {
-      if (animationFrame !== null) {
-        cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-      }
-      previousTimestamp = null;
-    }
-
-    function animate(timestamp: number) {
-      animationFrame = null;
+    function tick(timestamp: number) {
+      frame = null;
       if (!canAnimate()) {
-        previousTimestamp = null;
+        last = null;
         return;
       }
-
-      if (previousTimestamp !== null) {
-        elapsed += Math.min((timestamp - previousTimestamp) * 0.001, 0.1);
-      }
-      previousTimestamp = timestamp;
-      drawFrame(elapsed);
-      animationFrame = requestAnimationFrame(animate);
+      const dt = last === null ? 0 : Math.min((timestamp - last) / 1000, 0.1);
+      last = timestamp;
+      time += dt;
+      draw(time, dt);
+      frame = requestAnimationFrame(tick);
     }
 
-    function syncAnimation() {
-      if (!canAnimate()) {
-        stopAnimation();
-        if (prefersReducedMotion) {
-          elapsed = 0;
-          drawFrame(0);
-        }
+    function sync() {
+      if (canAnimate()) {
+        if (frame === null) frame = requestAnimationFrame(tick);
         return;
       }
-
-      if (animationFrame === null) {
-        animationFrame = requestAnimationFrame(animate);
-      }
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      last = null;
+      draw(time, 1);
     }
 
     function resize() {
-      const rect = containerElement.getBoundingClientRect();
+      const rect = containerEl.getBoundingClientRect();
       dpr = window.devicePixelRatio || 1;
       width = rect.width;
       height = rect.height;
-      canvasElement.width = Math.max(1, Math.round(width * dpr));
-      canvasElement.height = Math.max(1, Math.round(height * dpr));
-      canvasElement.style.width = `${width}px`;
-      canvasElement.style.height = `${height}px`;
-      drawFrame(prefersReducedMotion ? 0 : elapsed);
+      canvasEl.width = Math.max(1, Math.round(width * dpr));
+      canvasEl.height = Math.max(1, Math.round(height * dpr));
+      canvasEl.style.width = `${width}px`;
+      canvasEl.style.height = `${height}px`;
+      draw(time, 1);
     }
 
-    function onVisibilityChange() {
-      isDocumentVisible = !document.hidden;
-      syncAnimation();
-    }
-
-    function onMotionPreferenceChange(event: MediaQueryListEvent) {
-      prefersReducedMotion = event.matches;
-      elapsed = 0;
-      previousTimestamp = null;
-      syncAnimation();
-    }
+    const onPointerMove = (event: PointerEvent) => {
+      const rect = containerEl.getBoundingClientRect();
+      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointer.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!canAnimate()) draw(time, 1);
+    };
+    const onPointerLeave = () => {
+      pointer.tx = 0;
+      pointer.ty = 0;
+    };
+    const onVisibility = () => {
+      visible = !document.hidden;
+      sync();
+    };
+    const onMotion = (event: MediaQueryListEvent) => {
+      reduced = event.matches;
+      sync();
+    };
+    const onIconLoad = () => {
+      if (!canAnimate()) draw(time, 1);
+    };
 
     const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(containerElement);
-
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isInViewport = entry.isIntersecting;
-      syncAnimation();
+    resizeObserver.observe(containerEl);
+    const intersection = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
     });
-    intersectionObserver.observe(containerElement);
-
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    motionQuery.addEventListener("change", onMotionPreferenceChange);
-
-    const onIconLoad = () => {
-      if (!canAnimate()) {
-        drawFrame(prefersReducedMotion ? 0 : elapsed);
-      }
-    };
-    iconImgs.forEach((image) => image.addEventListener("load", onIconLoad));
+    intersection.observe(containerEl);
+    containerEl.addEventListener("pointermove", onPointerMove);
+    containerEl.addEventListener("pointerleave", onPointerLeave);
+    document.addEventListener("visibilitychange", onVisibility);
+    motionQuery.addEventListener("change", onMotion);
+    icons.forEach((img) => img?.addEventListener("load", onIconLoad));
 
     resize();
-    syncAnimation();
+    sync();
+
+    // Hover changes need a redraw even when the loop is paused.
+    const focusTimer = window.setInterval(() => {
+      if (!canAnimate()) draw(time, 1);
+    }, 120);
 
     return () => {
-      stopAnimation();
+      if (frame !== null) cancelAnimationFrame(frame);
+      window.clearInterval(focusTimer);
       resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      motionQuery.removeEventListener("change", onMotionPreferenceChange);
-      iconImgs.forEach((image) => image.removeEventListener("load", onIconLoad));
+      intersection.disconnect();
+      containerEl.removeEventListener("pointermove", onPointerMove);
+      containerEl.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
+      motionQuery.removeEventListener("change", onMotion);
+      icons.forEach((img) => img?.removeEventListener("load", onIconLoad));
     };
   }, []);
 
   return (
-    <div className="flex w-full flex-col gap-6">
-      <div
-        ref={containerRef}
-        className="relative order-2 h-[300px] w-full sm:h-[380px] md:order-1 md:h-[480px]"
-      >
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="pointer-events-none block"
-        />
+    <div className="flex w-full flex-col gap-8">
+      <div ref={containerRef} className="relative h-[320px] w-full sm:h-[400px] md:h-[480px]">
+        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none block" />
       </div>
 
       <div
-        className="order-1 grid grid-cols-1 gap-3 sm:grid-cols-2 md:order-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr]"
         role="group"
         aria-label={language === "TR" ? "Teknoloji yetkinlikleri" : "Technology skills"}
+        onMouseLeave={() => setFocus(null)}
       >
-        {TECH_CATEGORIES.map((category) => (
-          <section
-            key={category.id}
-            className="rounded-2xl border border-border-soft bg-surface-raised p-4 shadow-soft"
-          >
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary">
-              {category.label[language]}
-            </h3>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {category.techIndexes.map((techIndex) => {
-                const tech = TECHS[techIndex];
-
-                return (
-                  <li
-                    key={tech.name}
-                    className="inline-flex min-h-8 items-center gap-2 rounded-full border border-border-soft bg-bg-surface px-3 py-1.5 font-sans text-sm font-medium leading-none text-text-primary"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="size-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: tech.color }}
-                    />
-                    {tech.name}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+        {CATEGORIES.map((category) => {
+          const featured = category.id === "ai";
+          const dimmed = focus !== null && focus !== category.id;
+          return (
+            <section
+              key={category.id}
+              tabIndex={0}
+              onMouseEnter={() => setFocus(category.id)}
+              onFocus={() => setFocus(category.id)}
+              onBlur={() => setFocus(null)}
+              className={`focus-ring rounded-2xl border p-5 transition-[opacity,transform,box-shadow] duration-300 ease-out ${
+                featured
+                  ? "border-transparent bg-[#16121f] text-white shadow-[0_18px_40px_rgba(22,18,31,0.25)]"
+                  : "border-border-soft bg-surface-raised shadow-soft"
+              } ${dimmed ? "opacity-55" : "opacity-100"} ${focus === category.id ? "-translate-y-1" : ""}`}
+            >
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 rounded-full ${featured ? "bg-[#8E80F2] shadow-[0_0_10px_#8E80F2]" : "bg-accent"}`}
+                />
+                <h3
+                  className={`font-sans text-xs font-semibold uppercase tracking-[0.12em] ${
+                    featured ? "text-white/85" : "text-text-secondary"
+                  }`}
+                >
+                  {category.label[language]}
+                </h3>
+              </div>
+              <p className={`mt-2 font-sans text-[13px] leading-relaxed ${featured ? "text-white/60" : "text-text-muted"}`}>
+                {category.blurb[language]}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {category.items.map((name) => {
+                  const tech = TECH_BY_NAME.get(name);
+                  const color = tech?.icon ? brandColor(tech.icon.hex) : CONCEPT_COLOR;
+                  return (
+                    <li
+                      key={name}
+                      className={`inline-flex min-h-8 items-center gap-2 rounded-full border px-3 py-1.5 font-sans text-[13px] font-medium leading-none ${
+                        featured
+                          ? "border-white/12 bg-white/[0.06] text-white"
+                          : "border-border-soft bg-bg-surface text-text-primary"
+                      }`}
+                    >
+                      {tech?.icon ? (
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5 shrink-0">
+                          <path d={tech.icon.path} fill={featured && color === "#1a1d2e" ? "#ffffff" : color} />
+                        </svg>
+                      ) : (
+                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: featured ? "#8E80F2" : color }} />
+                      )}
+                      {name}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </div>
   );
