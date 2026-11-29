@@ -99,7 +99,6 @@ export default function ExperienceCard({
                     className="focus-ring relative z-20 -mx-0.5 rounded-sm px-0.5 underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
                   >
                     {experience.organization}
-                    <span aria-hidden="true"> ↗</span>
                   </a>
                 ) : (
                   experience.organization
