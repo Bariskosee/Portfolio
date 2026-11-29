@@ -49,7 +49,6 @@ const projects: Record<Language, ProjectCardData[]> = {
       role: "Civic Tech · Full-stack",
       tag: "TWOBYTES",
       thumb: "map",
-      featured: "NEW",
       presentationUrl: "/projects/guvenlik-haritasi/en.html",
     },
     {
@@ -125,7 +124,6 @@ const projects: Record<Language, ProjectCardData[]> = {
       role: "Sivil Teknoloji · Full-stack",
       tag: "TWOBYTES",
       thumb: "map",
-      featured: "YENİ",
       presentationUrl: "/projects/guvenlik-haritasi/tr.html",
     },
     {
@@ -190,6 +188,7 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     {
       role: "Bachelor's Thesis · Multi-Agent AI",
       organization: "Istanbul Aydın University",
+      organizationUrl: "https://www.aydin.edu.tr",
       organizationType: "Research",
       period: "Sep 2026 – Present",
       duration: "Ongoing",
@@ -207,6 +206,7 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     {
       role: "AI Professional Development Programme Intern",
       organization: "TNC Group · Software Persona",
+      organizationUrl: "https://softwarepersona.com",
       organizationType: "Internship",
       period: "Oct 2026 – Present",
       duration: "Ongoing",
@@ -219,23 +219,28 @@ const experiences: Record<Language, ExperienceCardData[]> = {
       year: "2026",
     },
     {
-      role: "Backend & AI Intern",
+      role: "Backend & AI Engineering Intern",
       organization: "Istanbul University – AUZEF",
+      organizationUrl: "https://auzef.istanbul.edu.tr",
       organizationType: "Internship",
       period: "Jul 2026 – Sep 2026",
       duration: "3 mos",
       location: "Istanbul",
+      workMode: "On-site",
       summary:
-        "Contributed to a retrieval-augmented generation (RAG) chatbot and FAQ extraction.",
+        "Contributed to the development and deployment of AUZEF's retrieval-augmented generation (RAG) chatbot, including backend integration, testing and security checks.",
       highlights: [
-        "Planned retrieval evaluation with precision@k and recall@k.",
+        "Improved the AUZEF Chat Analysis system to turn historical user conversations into structured FAQs and recurring themes.",
+        "Identified and documented UI/UX, mobile, accessibility, routing and security issues on AUZEF's demo website.",
+        "Planned retrieval evaluation with precision@k and recall@k; worked through GitHub, Trello and technical reviews.",
       ],
-      technologies: ["RAG", "LLMs", "Information Retrieval", "Python"],
+      technologies: ["RAG", "Python", "Data Analysis", "UI/UX Testing"],
       year: "2026",
     },
     {
       role: "iOS & Backend Developer Intern",
-      organization: "Bluesense AI",
+      organization: "Bluesense",
+      organizationUrl: "https://bluesense.ai",
       organizationType: "Internship",
       period: "Jul 2026 – Sep 2026",
       duration: "3 mos",
@@ -254,6 +259,7 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     {
       role: "AI and Technology Academy Trainee",
       organization: "Google AI and Technology Academy",
+      organizationUrl: "https://yapayzekaveteknolojiakademisi.com",
       organizationType: "Technical training",
       period: "Jan 2025 – Jul 2025",
       duration: "7 mos",
@@ -265,12 +271,16 @@ const experiences: Record<Language, ExperienceCardData[]> = {
       year: "2025",
     },
     {
-      role: "Software Intern",
-      organization: "Mefapex Technology",
+      role: "Software Engineer Intern",
+      organization: "Mefapex Bilişim Teknolojileri",
+      organizationUrl: "https://mefapex.com",
       organizationType: "Internship",
       period: "Jul 2024 – Aug 2024",
       duration: "2 mos",
-      summary: "Supported ERP integration across 5+ modules for 3+ manufacturing clients.",
+      location: "Gaziantep",
+      workMode: "On-site",
+      summary:
+        "Supported ERP integration across 5+ modules for 3+ manufacturing clients at a Logo Yazılım solution partner.",
       highlights: [],
       technologies: ["ERP Integration", "Manufacturing Software"],
       year: "2024",
@@ -280,6 +290,7 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     {
       role: "Lisans Tezi · Çok Ajanlı Yapay Zekâ",
       organization: "İstanbul Aydın Üniversitesi",
+      organizationUrl: "https://www.aydin.edu.tr",
       organizationType: "Araştırma",
       period: "Eyl 2026 – Devam ediyor",
       duration: "Devam ediyor",
@@ -297,6 +308,7 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     {
       role: "Yapay Zekâ Mesleki Gelişim Programı Stajyeri",
       organization: "TNC Group · Software Persona",
+      organizationUrl: "https://softwarepersona.com",
       organizationType: "Staj",
       period: "Eki 2026 – Devam ediyor",
       duration: "Devam ediyor",
@@ -309,23 +321,28 @@ const experiences: Record<Language, ExperienceCardData[]> = {
       year: "2026",
     },
     {
-      role: "Backend & Yapay Zekâ Stajyeri",
+      role: "Backend & Yapay Zekâ Mühendisliği Stajyeri",
       organization: "İstanbul Üniversitesi – AUZEF",
+      organizationUrl: "https://auzef.istanbul.edu.tr",
       organizationType: "Staj",
       period: "Tem 2026 – Eyl 2026",
       duration: "3 ay",
       location: "İstanbul",
+      workMode: "Ofiste",
       summary:
-        "Retrieval-augmented generation (RAG) tabanlı bir chatbot'a ve SSS çıkarımına katkıda bulundum.",
+        "AUZEF'in retrieval-augmented generation (RAG) tabanlı chatbot'unun geliştirilmesine ve yayına alınmasına; backend entegrasyonu, test ve güvenlik kontrolleriyle katkıda bulundum.",
       highlights: [
-        "Erişim kalitesi için precision@k ve recall@k ile değerlendirme planladım.",
+        "Geçmiş kullanıcı konuşmalarını yapılandırılmış SSS'lere ve tekrar eden temalara dönüştüren AUZEF Chat Analysis sistemini geliştirdim.",
+        "AUZEF demo sitesindeki UI/UX, mobil, erişilebilirlik, yönlendirme ve güvenlik sorunlarını tespit edip belgeledim.",
+        "precision@k ve recall@k ile erişim değerlendirmesi planladım; GitHub, Trello ve teknik incelemelerle çalıştım.",
       ],
-      technologies: ["RAG", "LLM", "Bilgi Erişimi", "Python"],
+      technologies: ["RAG", "Python", "Veri Analizi", "UI/UX Testi"],
       year: "2026",
     },
     {
       role: "iOS & Backend Geliştirici Stajyeri",
-      organization: "Bluesense AI",
+      organization: "Bluesense",
+      organizationUrl: "https://bluesense.ai",
       organizationType: "Staj",
       period: "Tem 2026 – Eyl 2026",
       duration: "3 ay",
@@ -344,6 +361,7 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     {
       role: "Yapay Zeka ve Teknoloji Akademisi Katılımcısı",
       organization: "Google Yapay Zeka ve Teknoloji Akademisi",
+      organizationUrl: "https://yapayzekaveteknolojiakademisi.com",
       organizationType: "Teknik eğitim",
       period: "Oca 2025 – Tem 2025",
       duration: "7 ay",
@@ -355,12 +373,16 @@ const experiences: Record<Language, ExperienceCardData[]> = {
       year: "2025",
     },
     {
-      role: "Yazılım Stajyeri",
-      organization: "Mefapex Technology",
+      role: "Yazılım Mühendisi Stajyeri",
+      organization: "Mefapex Bilişim Teknolojileri",
+      organizationUrl: "https://mefapex.com",
       organizationType: "Staj",
       period: "Tem 2024 – Ağu 2024",
       duration: "2 ay",
-      summary: "3+ üretim müşterisi için 5+ modülde ERP entegrasyonunu destekledim.",
+      location: "Gaziantep",
+      workMode: "Ofiste",
+      summary:
+        "Bir Logo Yazılım çözüm ortağında, 3+ üretim müşterisi için 5+ modülde ERP entegrasyonunu destekledim.",
       highlights: [],
       technologies: ["ERP Entegrasyonu", "Üretim Yazılımı"],
       year: "2024",
@@ -416,13 +438,14 @@ const copy = {
       },
       {
         label: "Certificates",
-        meta: "AI & NLP · 2026",
-        body: "MIT Open Learning – Universal AI (completed) and Microsoft Applied Skills – Azure AI Language / NLP.",
+        meta: "MIT Open Learning · IBM · Microsoft · 2026",
+        body: "Nine MIT Open Learning courses: Introduction to Universal AI, Foundations of Neural Networks, Hands-on Deep Learning, Deep Learning and Computer Vision, Supervised and Unsupervised Learning, Data-Driven Prescriptive AI, Foundations of Data Analytics and ML, and Python Coding I–II. Also IBM × Kodluyoruz AI4Future (Advanced) and Microsoft Applied Skills – Azure AI Language.",
       },
       {
         label: "Beyond code",
         meta: "Entrepreneurship & community",
-        body: "Founder of Larwen, an e-commerce venture where I analyse sales data with Power BI. International Student Mentor since 2024, and two summers in the US through Work & Travel.",
+        body: "Founder of Larwen, an e-commerce venture where I analyse sales data with Power BI. International Student Mentor since 2024, Istanbul Aydın University representative at the EURIE Summit 2025, and two Work & Travel summers in Wisconsin (2023) and Michigan (2024).",
+        link: { text: "Larwen", href: "https://larwen.com" },
       },
     ],
     technologiesEyebrow: "04 — CAPABILITIES",
@@ -484,13 +507,14 @@ const copy = {
       },
       {
         label: "Sertifikalar",
-        meta: "Yapay Zekâ & NLP · 2026",
-        body: "MIT Open Learning – Universal AI (tamamlandı) ve Microsoft Applied Skills – Azure AI Language / NLP.",
+        meta: "MIT Open Learning · IBM · Microsoft · 2026",
+        body: "Dokuz MIT Open Learning kursu: Introduction to Universal AI, Foundations of Neural Networks, Hands-on Deep Learning, Deep Learning and Computer Vision, Supervised and Unsupervised Learning, Data-Driven Prescriptive AI, Foundations of Data Analytics and ML ve Python Coding I–II. Ayrıca IBM ile Kodluyoruz AI4Future (İleri Seviye) ve Microsoft Applied Skills – Azure AI Language.",
       },
       {
         label: "Kodun ötesinde",
         meta: "Girişimcilik ve topluluk",
-        body: "Satış verilerini Power BI ile analiz ettiğim e-ticaret girişimi Larwen'in kurucusuyum. 2024'ten beri Uluslararası Öğrenci Mentoruyum; Work & Travel ile ABD'de iki yaz geçirdim.",
+        body: "Satış verilerini Power BI ile analiz ettiğim e-ticaret girişimi Larwen'in kurucusuyum. 2024'ten beri Uluslararası Öğrenci Mentoruyum; EURIE Summit 2025'te İstanbul Aydın Üniversitesi'ni temsil ettim ve Work & Travel ile Wisconsin (2023) ve Michigan'da (2024) iki yaz geçirdim.",
+        link: { text: "Larwen", href: "https://larwen.com" },
       },
     ],
     technologiesEyebrow: "04 — YETKİNLİKLER",
@@ -587,6 +611,26 @@ export default function Home() {
     offset: ["start start", "end end"],
   });
   const stackExperience = isWide && !reduceMotion;
+
+  useLayoutEffect(() => {
+    const list = experienceListRef.current;
+    if (!list) return;
+    if (!stackExperience) {
+      list.style.removeProperty("--exp-card-h");
+      return;
+    }
+    const measure = () => {
+      // Release the shared height first so every card reports its own.
+      list.style.setProperty("--exp-card-h", "0px");
+      const tallest = Math.max(
+        ...[...list.querySelectorAll<HTMLElement>("article")].map((card) => card.offsetHeight),
+      );
+      list.style.setProperty("--exp-card-h", `${tallest}px`);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [stackExperience, language]);
   const t = copy[language];
 
   useLayoutEffect(() => {
@@ -918,7 +962,7 @@ export default function Home() {
 
               <div
                 key={`project-grid-${language}`}
-                className="mt-12 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+                className="mx-auto mt-12 grid w-full max-w-[60rem] grid-cols-1 gap-6 md:grid-cols-2"
               >
                 {projects[language].map((project, index) => (
                   <ProjectCard
@@ -968,7 +1012,7 @@ export default function Home() {
               <ol
                 ref={setExperienceListRef}
                 key={`experience-list-${language}`}
-                className={`mt-12 space-y-6 ${stackExperience ? "md:space-y-[18vh] md:pb-[6vh]" : ""}`}
+                className={`mt-12 space-y-6 ${stackExperience ? "md:space-y-[18vh] md:pb-[12vh]" : ""}`}
               >
                 {experiences[language].map((experience, index) => (
                   <ExperienceCard
@@ -1030,7 +1074,24 @@ export default function Home() {
                             {item.meta}
                           </p>
                           <p className="mt-3 font-sans text-sm leading-relaxed text-text-secondary">
-                            {item.body}
+                            {"link" in item && item.link
+                              ? item.body.split(item.link.text).map((part, partIndex, parts) => (
+                                  <span key={partIndex}>
+                                    {part}
+                                    {partIndex < parts.length - 1 && (
+                                      <a
+                                        href={item.link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`${item.link.text} (${t.newTab})`}
+                                        className="focus-ring rounded-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                                      >
+                                        {item.link.text}
+                                      </a>
+                                    )}
+                                  </span>
+                                ))
+                              : item.body}
                           </p>
                         </div>
                       </BorderGlow>

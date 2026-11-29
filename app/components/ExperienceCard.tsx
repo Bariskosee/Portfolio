@@ -5,6 +5,7 @@ import ScrollReveal from "./ScrollReveal";
 export interface ExperienceCardData {
   role: string;
   organization: string;
+  organizationUrl?: string;
   organizationType?: string;
   period: string;
   duration: string;
@@ -50,7 +51,7 @@ export default function ExperienceCard({
       distance={32}
       parallax={stacked ? 0 : index % 2 === 0 ? -18 : -6}
       className={stacked ? "sticky" : undefined}
-      style={stacked ? { top: `calc(6.5rem + ${index * 1.1}rem)` } : undefined}
+      style={stacked ? { top: `calc(6.5rem + ${index * 1.1}rem)`, zIndex: index + 1 } : undefined}
     >
       <motion.div
         whileHover={reducedMotion || stacked ? undefined : { y: -4 }}
@@ -68,7 +69,10 @@ export default function ExperienceCard({
         <BorderGlow borderRadius={28} glowRadius={30}>
           <article
             aria-labelledby={titleId}
-            className="grid gap-7 p-5 sm:p-7 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 md:p-8"
+            // Stacked cards share one height so a shorter card never lets the
+            // taller one behind it peek out underneath.
+            style={stacked ? { minHeight: "var(--exp-card-h, auto)" } : undefined}
+            className={`grid gap-7 p-5 sm:p-7 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 md:p-8 ${stacked ? "content-center" : ""}`}
           >
             <header className="flex flex-col">
               <div className="flex items-center justify-between gap-4">
@@ -87,7 +91,19 @@ export default function ExperienceCard({
                 {experience.role}
               </h3>
               <p className="mt-3 font-sans text-sm font-semibold leading-relaxed text-accent">
-                {experience.organization}
+                {experience.organizationUrl ? (
+                  <a
+                    href={experience.organizationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring relative z-20 -mx-0.5 rounded-sm px-0.5 underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    {experience.organization}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                ) : (
+                  experience.organization
+                )}
                 {experience.organizationType ? (
                   <>
                     <span aria-hidden="true"> · </span>
