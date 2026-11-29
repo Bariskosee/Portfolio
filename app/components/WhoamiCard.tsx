@@ -24,8 +24,8 @@ const copy = {
     aboutTitle: "Hi, I'm Barış.",
     body: [
       "I love building things through code, exploring new technologies, and shipping something better with every project. I've spent two summers in the US through Work & Travel, and studied at Universidad de Alicante in Spain through the Erasmus program.",
-      'I focus on performance, accessibility, and consistent design systems on the frontend. On the backend, I care about scalable architecture and clean code practices.',
-      'My goal is to create digital experiences that are visually strong and technically sustainable, improving the user experience with every iteration.',
+      "I focus on applied AI: NLP, retrieval-augmented generation and multi-agent systems. My bachelor's thesis explores adversarial and cooperative agents for wildfire response, in collaboration with the University of Trieste.",
+      "I care about evaluation as much as building, measuring what a model actually does, and I'm now applying to master's programmes in Artificial Intelligence.",
     ],
     closeAbout: 'Close about panel',
     closeProfile: 'Close profile card',
@@ -40,8 +40,8 @@ const copy = {
     aboutTitle: 'Merhaba, ben Barış.',
     body: [
       "Kod yazarak bir şeyler üretmeyi, yeni teknolojiler keşfetmeyi ve her projede bir öncekinden daha iyisini ortaya koymayı seviyorum. Work & Travel programıyla ABD'de iki yaz geçirdim; Erasmus programıyla da İspanya'daki Universidad de Alicante'de eğitim aldım.",
-      'Frontend tarafında performans, erişilebilirlik ve tutarlı tasarım sistemlerine odaklanıyorum. Backend tarafında ise ölçeklenebilir mimarilere ve temiz kod pratiklerine önem veriyorum.',
-      'Hedefim, estetik açıdan güçlü ve teknik olarak sürdürülebilir dijital deneyimler üretmek; her iterasyonda kullanıcı deneyimini somut biçimde iyileştirmek.',
+      'Uygulamalı yapay zekâya odaklanıyorum: NLP, retrieval-augmented generation ve çok ajanlı sistemler. Lisans tezimde, Trieste Üniversitesi iş birliğiyle orman yangınına müdahalede çekişmeli ve iş birlikçi ajanları inceliyorum.',
+      'Bir modeli geliştirmek kadar, gerçekte ne yaptığını ölçmeyi de önemsiyorum; şu anda Yapay Zekâ yüksek lisans programlarına başvuruyorum.',
     ],
     closeAbout: 'Hakkımda panelini kapat',
     closeProfile: 'Profil kartını kapat',

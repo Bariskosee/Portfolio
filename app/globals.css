@@ -311,3 +311,9 @@ html[data-language-pending="true"] body {
     @apply font-sans;
   }
 }
+
+/* Decorative card glows may extend past the viewport edge; clip (not hide) keeps sticky positioning working. */
+html,
+body {
+  overflow-x: clip;
+}

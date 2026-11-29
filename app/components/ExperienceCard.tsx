@@ -1,15 +1,16 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
 import BorderGlow from "./BorderGlow";
 import ScrollReveal from "./ScrollReveal";
 
 export interface ExperienceCardData {
   role: string;
   organization: string;
+  organizationUrl?: string;
   organizationType?: string;
   period: string;
   duration: string;
-  location: string;
-  workMode: string;
+  location?: string;
+  workMode?: string;
   summary: string;
   highlights: readonly string[];
   technologies: readonly string[];
@@ -20,26 +21,58 @@ interface ExperienceCardProps {
   experience: ExperienceCardData;
   index: number;
   reducedMotion: boolean;
+  /** Pin cards on scroll so each one slides over the last, apple.com style. */
+  stack?: { progress: MotionValue<number>; total: number };
 }
 
 export default function ExperienceCard({
   experience,
   index,
   reducedMotion,
+  stack,
 }: ExperienceCardProps) {
   const titleId = `experience-${experience.year}-${index}-title`;
 
+  // While stacked, every card behind the newest one recedes a little: it
+  // shrinks toward its own pinned spot and dims, so the pile reads as depth.
+  const idle = useMotionValue(0);
+  const progress = stack?.progress ?? idle;
+  const total = stack?.total ?? 1;
+  const behind = Math.max(total - 1 - index, 0);
+  const start = total > 1 ? index / total : 0;
+  const scale = useTransform(progress, [start, 1], [1, 1 - behind * 0.04]);
+  const shade = useTransform(progress, [start, 1], [0, Math.min(behind * 0.05, 0.22)]);
+  const stacked = Boolean(stack) && !reducedMotion;
+
   return (
-    <ScrollReveal as="li" delay={index * 0.08} distance={32} parallax={index % 2 === 0 ? -18 : -6}>
+    <ScrollReveal
+      as="li"
+      delay={stacked ? 0 : index * 0.08}
+      distance={32}
+      parallax={stacked ? 0 : index % 2 === 0 ? -18 : -6}
+      className={stacked ? "sticky" : undefined}
+      style={stacked ? { top: `calc(6.5rem + ${index * 1.1}rem)`, zIndex: index + 1 } : undefined}
+    >
       <motion.div
-        whileHover={reducedMotion ? undefined : { y: -4 }}
+        whileHover={reducedMotion || stacked ? undefined : { y: -4 }}
         transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-[1.75rem]"
+        className="relative rounded-[1.75rem]"
+        style={stacked ? { scale, transformOrigin: "50% 0%" } : undefined}
       >
+        {stacked && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 rounded-[1.75rem] bg-[#1a1d2e]"
+            style={{ opacity: shade }}
+          />
+        )}
         <BorderGlow borderRadius={28} glowRadius={30}>
           <article
             aria-labelledby={titleId}
-            className="grid gap-7 p-5 sm:p-7 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 md:p-8"
+            // Stacked cards share one height so a shorter card never lets the
+            // taller one behind it peek out underneath.
+            style={stacked ? { minHeight: "var(--exp-card-h, auto)" } : undefined}
+            className={`grid gap-7 p-5 sm:p-7 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-10 md:p-8 ${stacked ? "content-center" : ""}`}
           >
             <header className="flex flex-col">
               <div className="flex items-center justify-between gap-4">
@@ -58,7 +91,18 @@ export default function ExperienceCard({
                 {experience.role}
               </h3>
               <p className="mt-3 font-sans text-sm font-semibold leading-relaxed text-accent">
-                {experience.organization}
+                {experience.organizationUrl ? (
+                  <a
+                    href={experience.organizationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring relative z-20 -mx-0.5 rounded-sm px-0.5 underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    {experience.organization}
+                  </a>
+                ) : (
+                  experience.organization
+                )}
                 {experience.organizationType ? (
                   <>
                     <span aria-hidden="true"> · </span>
@@ -75,11 +119,11 @@ export default function ExperienceCard({
                   <span aria-hidden="true"> · </span>
                   {experience.duration}
                 </p>
-                <p>
-                  {experience.location}
-                  <span aria-hidden="true"> · </span>
-                  {experience.workMode}
-                </p>
+                {experience.location || experience.workMode ? (
+                  <p>
+                    {[experience.location, experience.workMode].filter(Boolean).join(" · ")}
+                  </p>
+                ) : null}
               </div>
 
               <p className="mt-5 font-serif text-lg leading-relaxed text-text-primary md:text-xl">

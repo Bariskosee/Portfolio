@@ -1,11 +1,11 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://portfolio-three-nu-99.vercel.app";
+  "https://bariskose.is-a.dev";
 
 export const SITE_NAME = "Barış Köse";
 export const SITE_TITLE = "Barış Köse — Software Engineering Portfolio";
 export const SITE_DESCRIPTION =
-  "Istanbul-based software engineering student building backend, distributed systems, and AI/ML projects.";
+  "Final-year software engineering student working on applied AI (NLP, RAG and multi-agent systems) and the scalable software around it.";
 
 export const SITE_KEYWORDS = [
   "Barış Köse",
@@ -14,6 +14,10 @@ export const SITE_KEYWORDS = [
   "full-stack developer",
   "distributed systems",
   "AI/ML",
+  "artificial intelligence",
+  "NLP",
+  "RAG",
+  "multi-agent systems",
   "backend",
   "Python",
   "FastAPI",

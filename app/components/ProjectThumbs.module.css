@@ -1,0 +1,168 @@
+/*
+ * Looping product-style vignettes for the project thumbnails.
+ * Every element is positioned at its final, readable state; the keyframes
+ * only animate it in and out, so reduced motion simply shows the end frame.
+ */
+
+.anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 9s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+/* ── Chat: customer asks, bot types and answers, customer thanks ── */
+
+.chatAsk {
+  composes: anim;
+  transform-origin: right center;
+  animation-name: chatAsk;
+}
+.chatTyping {
+  composes: anim;
+  transform-origin: left center;
+  animation-name: chatTyping;
+}
+.chatReply {
+  composes: anim;
+  transform-origin: left center;
+  animation-name: chatReply;
+}
+.chatIntent {
+  composes: anim;
+  animation-name: chatIntent;
+}
+.chatThanks {
+  composes: anim;
+  transform-origin: right center;
+  animation-name: chatThanks;
+}
+
+@keyframes chatAsk {
+  0%, 4% { opacity: 0; transform: translateY(10px) scale(0.92); }
+  10%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+@keyframes chatTyping {
+  0%, 13% { opacity: 0; transform: scale(0.8); }
+  16%, 28% { opacity: 1; transform: none; }
+  31%, 100% { opacity: 0; transform: scale(0.9); }
+}
+@keyframes chatReply {
+  0%, 29% { opacity: 0; transform: translateY(10px) scale(0.94); }
+  35%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+@keyframes chatIntent {
+  0%, 37% { opacity: 0; transform: scale(0.7); }
+  42%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+@keyframes chatThanks {
+  0%, 52% { opacity: 0; transform: translateY(10px) scale(0.92); }
+  58%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+
+/* ── Film catalog: a query is typed and the matching title is picked ── */
+
+.filmPoster {
+  composes: anim;
+  transform-origin: center bottom;
+  animation-name: filmPoster;
+}
+.filmMatch {
+  composes: anim;
+  transform-origin: center bottom;
+  animation-name: filmMatch;
+}
+.filmRing {
+  composes: anim;
+  animation-name: filmRing;
+}
+.filmPlaceholder {
+  composes: anim;
+  animation-name: filmPlaceholder;
+}
+.filmCover {
+  composes: anim;
+  transform-origin: left center;
+  animation-name: filmCover;
+}
+.filmCountAll {
+  composes: anim;
+  animation-name: filmCountAll;
+}
+.filmCountOne {
+  composes: anim;
+  animation-name: filmCountOne;
+}
+
+@keyframes filmPoster {
+  0% { opacity: 0; transform: translateY(14px); }
+  8%, 34% { opacity: 1; transform: none; }
+  40%, 86% { opacity: 0.32; transform: scale(0.96); }
+  94%, 100% { opacity: 1; transform: none; }
+}
+@keyframes filmMatch {
+  0% { opacity: 0; transform: translateY(14px); }
+  8%, 34% { opacity: 1; transform: none; }
+  40%, 86% { opacity: 1; transform: translateY(-4px) scale(1.08); }
+  94%, 100% { opacity: 1; transform: none; }
+}
+@keyframes filmRing {
+  0%, 36% { opacity: 0; }
+  42%, 86% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+@keyframes filmPlaceholder {
+  0%, 10% { opacity: 1; }
+  12%, 90% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+/* A paper-coloured cover slides right in key-press steps, revealing the query. */
+@keyframes filmCover {
+  0%, 12% { transform: translateX(0); animation-timing-function: steps(12, end); }
+  32%, 88% { transform: translateX(105%); }
+  92%, 100% { transform: translateX(0); }
+}
+@keyframes filmCountAll {
+  0%, 36% { opacity: 1; }
+  40%, 88% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+@keyframes filmCountOne {
+  0%, 36% { opacity: 0; }
+  40%, 88% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+/* ── Architecture: the event bus breathes while traffic flows ── */
+
+.archBus {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: archBus 2.4s ease-in-out infinite;
+}
+@keyframes archBus {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim,
+  .archBus {
+    animation: none !important;
+  }
+  .filmPlaceholder,
+  .filmCountAll {
+    opacity: 0;
+  }
+  .filmCover {
+    transform: translateX(105%);
+  }
+  .filmRing {
+    opacity: 1;
+  }
+}
