@@ -451,7 +451,7 @@ const copy = {
     technologiesEyebrow: "04 — CAPABILITIES",
     technologiesTitle: "Technologies",
     technologiesSubtitle:
-      "Grouped by where I use them, with the animated canvas kept as a secondary visual layer.",
+      "From models to production: the tools I use to build, evaluate and ship AI systems. Hover a group to light it up.",
     contactEyebrow: "05 — CONTACT",
     contactTitle: "Let’s talk research.",
     contactBody:
@@ -520,7 +520,7 @@ const copy = {
     technologiesEyebrow: "04 — YETKİNLİKLER",
     technologiesTitle: "Teknolojiler",
     technologiesSubtitle:
-      "Kullandığım alana göre gruplandı; hareketli canvas ikincil bir görsel katman olarak tutuldu.",
+      "Modelden üretime: yapay zekâ sistemlerini kurmak, değerlendirmek ve yayına almak için kullandığım araçlar. Bir grubun üzerine gelince kürede öne çıkar.",
     contactEyebrow: "05 — İLETİŞİM",
     contactTitle: "Araştırma üzerine konuşalım.",
     contactBody:
@@ -1033,7 +1033,7 @@ export default function Home() {
 
           <section
             id="about"
-            className="section-veil relative scroll-mt-24 px-5 py-20 sm:px-6 md:px-8 md:py-28"
+            className="relative scroll-mt-24 px-5 py-20 sm:px-6 md:px-8 md:py-28"
           >
             <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
               <ScrollReveal distance={34} className="lg:sticky lg:top-32">
