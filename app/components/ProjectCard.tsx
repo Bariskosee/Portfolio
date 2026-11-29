@@ -1,10 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import BorderGlow from "./BorderGlow";
 import ScrollReveal from "./ScrollReveal";
+import PresentationModal from "./PresentationModal";
 
 // ── SVG Thumbnails ──────────────────────────────────────────────
 
@@ -184,7 +192,101 @@ function FilmThumb() {
   );
 }
 
-const THUMBS = [ArchThumb, ChatThumb, FilmThumb] as const;
+const MAP_PHONES = [
+  { src: "/projects/guvenlik-haritasi/img/form1.jpg", side: -1 },
+  { src: "/projects/guvenlik-haritasi/img/karne.jpg", side: 1 },
+  { src: "/projects/guvenlik-haritasi/img/harita.jpg", side: 0 },
+] as const;
+
+function MapPhone({
+  src,
+  side,
+  spread,
+}: {
+  src: string;
+  side: -1 | 0 | 1;
+  spread: MotionValue<number>;
+}) {
+  // Side phones start tucked behind the centre one and fan out as the card
+  // scrolls into view, the way product shots open up on apple.com.
+  const x = useTransform(spread, [0, 1], ["0%", `${side * 165}%`]);
+  const rotate = useTransform(spread, [0, 1], [0, side * 9]);
+  const y = useTransform(spread, [0, 1], [side === 0 ? 26 : 34, side === 0 ? 0 : 18]);
+  const scale = useTransform(spread, [0, 1], side === 0 ? [0.9, 1] : [0.86, 0.94]);
+
+  return (
+    <motion.div
+      style={{
+        position: "absolute",
+        left: "38%",
+        top: 0,
+        width: "24%",
+        aspectRatio: "1206 / 2622",
+        x,
+        y,
+        rotate,
+        scale,
+        zIndex: side === 0 ? 2 : 1,
+        borderRadius: 14,
+        padding: 3,
+        background: "#0b0912",
+        boxShadow: "0 18px 30px rgba(10,5,30,0.4)",
+      }}
+    >
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 11, overflow: "hidden" }}>
+        <Image src={src} alt="" fill sizes="(max-width: 767px) 25vw, 180px" loading="eager" style={{ objectFit: "cover" }} />
+      </div>
+    </motion.div>
+  );
+}
+
+function MapThumb({ progress, reducedMotion }: { progress: MotionValue<number>; reducedMotion: boolean }) {
+  const fanned = useMotionValue(1);
+  const scrolled = useTransform(progress, [0.08, 0.42], [0, 1], { clamp: true });
+  const spread = reducedMotion ? fanned : scrolled;
+  const ringScale = useTransform(spread, [0, 1], [0.7, 1]);
+  const ringOpacity = useTransform(spread, [0, 1], [0, 1]);
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        overflow: "hidden",
+        background: "radial-gradient(120% 90% at 50% 0%, #8E80F2 0%, #6C5CE7 45%, #4b3db8 100%)",
+      }}
+    >
+      {[220, 380, 540].map((size) => (
+        <motion.span
+          key={size}
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "55%",
+            width: size,
+            height: size,
+            marginLeft: -size / 2,
+            marginTop: -size / 2,
+            borderRadius: "50%",
+            border: "1px solid rgba(255,255,255,0.16)",
+            scale: ringScale,
+            opacity: ringOpacity,
+          }}
+        />
+      ))}
+      <div style={{ position: "absolute", inset: "7% 0 0 0" }}>
+        {MAP_PHONES.map((phone) => (
+          <MapPhone key={phone.src} src={phone.src} side={phone.side} spread={spread} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const THUMBS = { arch: ArchThumb, chat: ChatThumb, film: FilmThumb } as const;
+const THUMB_ORDER = ["arch", "chat", "film"] as const;
+export type ProjectThumb = keyof typeof THUMBS | "map";
 
 // ── Types ───────────────────────────────────────────────────────
 
@@ -206,6 +308,10 @@ export interface ProjectCardData {
   imageAlt?: string;
   demoUrl?: string;
   caseStudyUrl?: string;
+  thumb?: ProjectThumb;
+  /** Same-origin slide deck opened in a modal from the card. */
+  presentationUrl?: string;
+  featured?: string;
 }
 
 export type ProjectCardLanguage = "EN" | "TR";
@@ -223,6 +329,9 @@ const labels = {
     outcome: "Outcome",
     metricSource: "Evidence source",
     demo: "Live demo",
+    presentation: "View presentation",
+    presentationLabel: (title: string) => `Open the ${title} presentation`,
+    presentationOverlay: "Open presentation",
     caseStudy: "Case study",
     links: (title: string) => `${title} project links`,
     githubLabel: (title: string) => `Open ${title} on GitHub`,
@@ -236,6 +345,9 @@ const labels = {
     outcome: "Sonuç",
     metricSource: "Kanıt kaynağı",
     demo: "Canlı demo",
+    presentation: "Sunumu izle",
+    presentationLabel: (title: string) => `${title} sunumunu aç`,
+    presentationOverlay: "Sunumu aç",
     caseStudy: "Vaka çalışması",
     links: (title: string) => `${title} proje bağlantıları`,
     githubLabel: (title: string) => `${title} projesini GitHub'da aç`,
@@ -294,7 +406,7 @@ function ProjectLink({ href, label, ariaLabel, externalHint, github = false }: P
  * Neighbouring columns differ so the row reads with depth; the middle column
  * leads because it carries the most visual weight.
  */
-const PARALLAX = [0, -34, -16] as const;
+const PARALLAX = [0, -28] as const;
 
 // ── Card ────────────────────────────────────────────────────────
 
@@ -318,7 +430,46 @@ export default function ProjectCard({
 
   const [hovered, setHovered] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
-  const Thumb = THUMBS[index % THUMBS.length] ?? ArchThumb;
+  const [presentationOpen, setPresentationOpen] = useState(false);
+  const openPresentation = useCallback(() => setPresentationOpen(true), []);
+  const closePresentation = useCallback(() => setPresentationOpen(false), []);
+  const thumbKey = project.thumb ?? THUMB_ORDER[index % THUMB_ORDER.length];
+  const Thumb = thumbKey === "map" ? null : THUMBS[thumbKey];
+
+  // Cinematic entrance: the card rises out of a backward tilt as it scrolls
+  // in, then a spring-damped tilt follows the pointer while it is hovered.
+  const cardRef = useRef<HTMLElement>(null);
+  const setCardRef = useCallback((node: HTMLElement | null) => {
+    cardRef.current = node;
+  }, []);
+  const { scrollYProgress: enterProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "start 55%"],
+  });
+  const enterTilt = useTransform(enterProgress, [0, 1], [14, 0]);
+  const spring = { stiffness: 170, damping: 18, mass: 0.5 };
+  const tiltX = useSpring(0, spring);
+  const tiltY = useSpring(0, spring);
+  const rotateX = useTransform<number, number>([enterTilt, tiltX], ([a, b]) => a + b);
+  const glareX = useTransform(tiltY, [-7, 7], ["0%", "100%"]);
+  const glareY = useTransform(tiltX, [7, -7], ["0%", "100%"]);
+  const glare = useTransform<string, string>(
+    [glareX, glareY],
+    ([gx, gy]) => `radial-gradient(420px circle at ${gx} ${gy}, rgba(255,255,255,0.22), transparent 55%)`,
+  );
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (reducedMotion || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    tiltY.set(px * 7);
+    tiltX.set(-py * 7);
+  };
+  const onPointerLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
   const visibleStack = [...project.stack].slice(0, 3);
   const extra = project.stack.length - visibleStack.length;
   const active = hovered || focusWithin;
@@ -334,6 +485,9 @@ export default function ProjectCard({
       parallax={PARALLAX[index % PARALLAX.length]}
     >
       <motion.article
+        ref={setCardRef}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
         onHoverStart={() => setHovered(true)}
         onHoverEnd={() => setHovered(false)}
         onFocusCapture={() => setFocusWithin(true)}
@@ -353,6 +507,8 @@ export default function ProjectCard({
           flexDirection: "column",
           height: "100%",
           overflow: "visible",
+          transformPerspective: 1200,
+          ...(reducedMotion ? null : { rotateX, rotateY: tiltY }),
         }}
       >
         {project.hasSprite && (
@@ -378,6 +534,15 @@ export default function ProjectCard({
           />
         )}
 
+        {!reducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[4] rounded-[20px] mix-blend-soft-light"
+            style={{ background: glare }}
+            animate={{ opacity: active ? 1 : 0 }}
+            transition={{ duration: 0.25 }}
+          />
+        )}
         <BorderGlow borderRadius={20} glowRadius={24} className="flex-1">
           <div
             style={{
@@ -390,10 +555,26 @@ export default function ProjectCard({
               color: "inherit",
             }}
           >
-            {/* 16:9 thumbnail */}
+            {/* 16:9 thumbnail — opens the presentation when the project has one */}
             <div
               ref={setThumbRef}
+              {...(project.presentationUrl
+                ? {
+                    role: "button",
+                    tabIndex: 0,
+                    "aria-label": t.presentationLabel(project.title),
+                    onClick: openPresentation,
+                    onKeyDown: (event: KeyboardEvent) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openPresentation();
+                      }
+                    },
+                    className: "focus-ring group/thumb",
+                  }
+                : null)}
               style={{
+                cursor: project.presentationUrl ? "pointer" : undefined,
                 aspectRatio: "16/9",
                 overflow: "hidden",
                 borderBottom: "1px solid rgba(19,26,39,0.08)",
@@ -423,7 +604,11 @@ export default function ProjectCard({
                     />
                   ) : (
                     <div aria-hidden="true" style={{ width: "100%", height: "100%" }}>
-                      <Thumb />
+                      {Thumb ? (
+                        <Thumb />
+                      ) : (
+                        <MapThumb progress={thumbProgress} reducedMotion={reducedMotion} />
+                      )}
                     </div>
                   )}
                 </motion.div>
@@ -460,6 +645,37 @@ export default function ProjectCard({
                 />
                 {project.tag}
               </div>
+              {project.featured && (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 12,
+                    right: 12,
+                    background: "#F6C453",
+                    borderRadius: 9999,
+                    padding: "4px 10px",
+                    fontSize: 9.5,
+                    fontWeight: 700,
+                    letterSpacing: "0.12em",
+                    color: "#1E1730",
+                  }}
+                >
+                  {project.featured}
+                </div>
+              )}
+              {project.presentationUrl && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[rgba(30,23,48,0.42)] opacity-0 transition-opacity duration-200 group-hover/thumb:opacity-100 group-focus-visible/thumb:opacity-100"
+                >
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-sans text-xs font-semibold text-[#1E1730] shadow-lg">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                      <path d="M3 1.8v8.4a.5.5 0 0 0 .76.43l6.6-4.2a.5.5 0 0 0 0-.86l-6.6-4.2A.5.5 0 0 0 3 1.8Z" />
+                    </svg>
+                    {t.presentationOverlay}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Body */}
@@ -668,6 +884,19 @@ export default function ProjectCard({
                   gap: 8,
                 }}
               >
+                {project.presentationUrl && (
+                  <button
+                    type="button"
+                    onClick={openPresentation}
+                    aria-haspopup="dialog"
+                    className="focus-ring transition-premium-fast inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#6C5CE7] bg-[#6C5CE7] px-3 py-2 font-sans text-xs font-semibold text-white hover:border-[#5848d6] hover:bg-[#5848d6]"
+                  >
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                      <path d="M3 1.8v8.4a.5.5 0 0 0 .76.43l6.6-4.2a.5.5 0 0 0 0-.86l-6.6-4.2A.5.5 0 0 0 3 1.8Z" />
+                    </svg>
+                    <span>{t.presentation}</span>
+                  </button>
+                )}
                 <ProjectLink
                   href={project.link}
                   label={project.action}
@@ -696,6 +925,16 @@ export default function ProjectCard({
           </div>
         </BorderGlow>
       </motion.article>
+      {project.presentationUrl && (
+        <PresentationModal
+          open={presentationOpen}
+          onClose={closePresentation}
+          title={project.title}
+          deckUrl={project.presentationUrl}
+          githubUrl={project.link}
+          language={language}
+        />
+      )}
     </ScrollReveal>
   );
 }

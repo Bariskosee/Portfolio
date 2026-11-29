@@ -33,6 +33,44 @@ const easePremium = [0.22, 1, 0.36, 1] as const;
 const projects: Record<Language, ProjectCardData[]> = {
   EN: [
     {
+      title: "Safety Map",
+      description:
+        "An anonymous harassment-reporting map that routes each report to the right municipality and tracks the measure taken on a public scorecard.",
+      contribution:
+        "Built the backend, institution web panel and data layer: Supabase/PostGIS schema with per-institution permissions, the API, the density map and the scorecard, plus end-to-end tests.",
+      outcome:
+        "A working MVP built in 20 hours with a teammate: 40+ commits, 8+ pull requests and 50+ automated permission tests. Development is ongoing.",
+      metricSource: "Repository history and project presentation",
+      metricSourceUrl: "https://github.com/Bariskosee/TwoBytes",
+      stack: ["Next.js", "Supabase", "PostGIS", "Expo"],
+      link: "https://github.com/Bariskosee/TwoBytes",
+      action: "View source",
+      year: "2026",
+      role: "Civic Tech · Full-stack",
+      tag: "TWOBYTES",
+      thumb: "map",
+      featured: "NEW",
+      presentationUrl: "/projects/guvenlik-haritasi/en.html",
+    },
+    {
+      title: "MefapexChatBox",
+      description:
+        "A Turkish factory-support chatbot with an intent pipeline, semantic search, authenticated sessions and real-time messaging.",
+      contribution:
+        "Implemented TF-IDF and Logistic Regression intent classification and sentence-transformer semantic search behind FastAPI and WebSocket, with PostgreSQL, Redis and Docker.",
+      outcome:
+        "The repository reports a typical 80–85% intent-accuracy range and sub-50 ms inference; these are project-reported figures, not an independent benchmark.",
+      metricSource: "Repository-reported model range and inference time",
+      metricSourceUrl: "https://github.com/Bariskosee/MefapexChatBox#readme",
+      stack: ["Python", "scikit-learn", "Sentence Transformers", "FastAPI", "WebSocket", "Redis"],
+      link: "https://github.com/Bariskosee/MefapexChatBox",
+      action: "View source",
+      year: "2024",
+      role: "Turkish NLP",
+      tag: "INTENT PIPELINE",
+      thumb: "chat",
+    },
+    {
       title: "ev-charging-simulation",
       description:
         "An event-driven EV charging network that coordinates charging points, drivers, monitoring, and registry flows.",
@@ -48,23 +86,7 @@ const projects: Record<Language, ProjectCardData[]> = {
       year: "2025",
       role: "Distributed Systems",
       tag: "19 SERVICES",
-    },
-    {
-      title: "MefapexChatBox",
-      description:
-        "A Turkish factory-support chatbot with an intent pipeline, authenticated sessions, and real-time messaging.",
-      contribution:
-        "Combined TF-IDF and Logistic Regression intent classification with FastAPI, WebSocket, authentication, and session layers.",
-      outcome:
-        "The repository reports a typical 80–85% intent-accuracy range and sub-50 ms inference; these are project-reported figures, not an independent benchmark.",
-      metricSource: "Repository-reported model range and inference time",
-      metricSourceUrl: "https://github.com/Bariskosee/MefapexChatBox#readme",
-      stack: ["Python", "FastAPI", "scikit-learn", "WebSocket", "Redis"],
-      link: "https://github.com/Bariskosee/MefapexChatBox",
-      action: "View source",
-      year: "2024",
-      role: "Turkish NLP",
-      tag: "INTENT PIPELINE",
+      thumb: "arch",
     },
     {
       title: "DataFelix",
@@ -82,9 +104,48 @@ const projects: Record<Language, ProjectCardData[]> = {
       year: "2024",
       role: "Full-stack",
       tag: "JAVA · SPRING",
+      thumb: "film",
     },
   ],
   TR: [
+    {
+      title: "Güvenlik Haritası",
+      description:
+        "Kamusal alandaki tacizin kimlik vermeden bildirildiği, her bildirimi doğru belediyeye yönlendiren ve alınan önlemi herkese açık karneyle izleyen harita.",
+      contribution:
+        "Backend, kurum web paneli ve veri katmanını geliştirdim: kurum bazlı yetkilere sahip Supabase/PostGIS şeması, API, yoğunluk haritası, karne ve uçtan uca testler.",
+      outcome:
+        "Takım arkadaşımla 20 saatte çalışan bir MVP: 40+ commit, 8+ pull request ve 50+ otomatik yetki testi. Geliştirme sürüyor.",
+      metricSource: "Depo geçmişi ve proje sunumu",
+      metricSourceUrl: "https://github.com/Bariskosee/TwoBytes",
+      stack: ["Next.js", "Supabase", "PostGIS", "Expo"],
+      link: "https://github.com/Bariskosee/TwoBytes",
+      action: "Kaynak kodu incele",
+      year: "2026",
+      role: "Sivil Teknoloji · Full-stack",
+      tag: "TWOBYTES",
+      thumb: "map",
+      featured: "YENİ",
+      presentationUrl: "/projects/guvenlik-haritasi/tr.html",
+    },
+    {
+      title: "MefapexChatBox",
+      description:
+        "Niyet hattı, semantik arama, kimlik doğrulamalı oturumlar ve gerçek zamanlı mesajlaşma içeren Türkçe fabrika destek chatbot'u.",
+      contribution:
+        "TF-IDF ve Logistic Regression niyet sınıflandırmasını ve sentence-transformer semantik aramasını FastAPI, WebSocket, PostgreSQL, Redis ve Docker ile birleştirdim.",
+      outcome:
+        "Depo, tipik %80–85 niyet doğruluğu aralığı ve 50 ms altı çıkarım süresi raporluyor; bunlar bağımsız benchmark değil, proje beyanıdır.",
+      metricSource: "Depoda raporlanan model aralığı ve çıkarım süresi",
+      metricSourceUrl: "https://github.com/Bariskosee/MefapexChatBox#readme",
+      stack: ["Python", "scikit-learn", "Sentence Transformers", "FastAPI", "WebSocket", "Redis"],
+      link: "https://github.com/Bariskosee/MefapexChatBox",
+      action: "Kaynak kodu incele",
+      year: "2024",
+      role: "Türkçe NLP",
+      tag: "INTENT PIPELINE",
+      thumb: "chat",
+    },
     {
       title: "ev-charging-simulation",
       description:
@@ -101,23 +162,7 @@ const projects: Record<Language, ProjectCardData[]> = {
       year: "2025",
       role: "Dağıtık Sistemler",
       tag: "19 SERVICES",
-    },
-    {
-      title: "MefapexChatBox",
-      description:
-        "Niyet hattı, kimlik doğrulamalı oturumlar ve gerçek zamanlı mesajlaşma içeren Türkçe fabrika destek chatbot'u.",
-      contribution:
-        "TF-IDF ve Logistic Regression niyet sınıflandırmasını FastAPI, WebSocket, kimlik doğrulama ve oturum katmanlarıyla birleştirdim.",
-      outcome:
-        "Depo, tipik %80–85 niyet doğruluğu aralığı ve 50 ms altı çıkarım süresi raporluyor; bunlar bağımsız benchmark değil, proje beyanıdır.",
-      metricSource: "Depoda raporlanan model aralığı ve çıkarım süresi",
-      metricSourceUrl: "https://github.com/Bariskosee/MefapexChatBox#readme",
-      stack: ["Python", "FastAPI", "scikit-learn", "WebSocket", "Redis"],
-      link: "https://github.com/Bariskosee/MefapexChatBox",
-      action: "Kaynak kodu incele",
-      year: "2024",
-      role: "Türkçe NLP",
-      tag: "INTENT PIPELINE",
+      thumb: "arch",
     },
     {
       title: "DataFelix",
@@ -135,6 +180,7 @@ const projects: Record<Language, ProjectCardData[]> = {
       year: "2024",
       role: "Full-stack",
       tag: "JAVA · SPRING",
+      thumb: "film",
     },
   ],
 };
@@ -142,13 +188,58 @@ const projects: Record<Language, ProjectCardData[]> = {
 const experiences: Record<Language, ExperienceCardData[]> = {
   EN: [
     {
-      role: "iOS & Backend Developer Intern",
-      organization: "Bluesense",
+      role: "Bachelor's Thesis · Multi-Agent AI",
+      organization: "Istanbul Aydın University",
+      organizationType: "Research",
+      period: "Sep 2026 – Present",
+      duration: "Ongoing",
+      location: "Istanbul · in collaboration with the University of Trieste",
+      summary:
+        "Adversarial and Cooperative Multi-Agent AI for Wildfire Response: A Satellite-Informed Simulation Framework.",
+      highlights: [
+        "Supervised by Dr. Tülay Özden; research collaboration with Giovanni Bacaro (University of Trieste, Biodiversity Lab).",
+        "Investigating satellite-informed wildfire simulation for cooperative and adversarial agents.",
+        "Planning repeated trials and ablation studies to quantify multi-agent performance.",
+      ],
+      technologies: ["Multi-Agent Systems", "Simulation", "Satellite Data", "Python"],
+      year: "2026",
+    },
+    {
+      role: "AI Professional Development Programme Intern",
+      organization: "TNC Group · Software Persona",
       organizationType: "Internship",
-      period: "Jul 2026 – Present",
-      duration: "2 mos",
-      location:
-        "İTÜ Ayazağa Yerleşkesi, Koru Yolu ARI 3 Binası, 34396 Maslak / İstanbul",
+      period: "Oct 2026 – Present",
+      duration: "Ongoing",
+      summary: "Developing and evaluating supervised machine-learning pipelines.",
+      highlights: [
+        "Exploratory data analysis and feature engineering.",
+        "Model selection and evaluation with cross-validation.",
+      ],
+      technologies: ["Python", "scikit-learn", "EDA", "Cross-validation"],
+      year: "2026",
+    },
+    {
+      role: "Backend & AI Intern",
+      organization: "Istanbul University – AUZEF",
+      organizationType: "Internship",
+      period: "Jul 2026 – Sep 2026",
+      duration: "3 mos",
+      location: "Istanbul",
+      summary:
+        "Contributed to a retrieval-augmented generation (RAG) chatbot and FAQ extraction.",
+      highlights: [
+        "Planned retrieval evaluation with precision@k and recall@k.",
+      ],
+      technologies: ["RAG", "LLMs", "Information Retrieval", "Python"],
+      year: "2026",
+    },
+    {
+      role: "iOS & Backend Developer Intern",
+      organization: "Bluesense AI",
+      organizationType: "Internship",
+      period: "Jul 2026 – Sep 2026",
+      duration: "3 mos",
+      location: "Maslak, Istanbul",
       workMode: "Hybrid",
       summary:
         "Developed iOS features using Swift and SwiftUI for the Smart Beauty application.",
@@ -162,26 +253,83 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     },
     {
       role: "AI and Technology Academy Trainee",
-      organization: "Yapay Zeka ve Teknoloji Akademisi",
-      period: "Jan 2025 – Sep 2025",
-      duration: "9 mos",
+      organization: "Google AI and Technology Academy",
+      organizationType: "Technical training",
+      period: "Jan 2025 – Jul 2025",
+      duration: "7 mos",
       location: "Türkiye",
       workMode: "Remote",
-      summary: "Yapay Zeka ve Teknoloji Akademisi / Data Science",
-      highlights: [],
-      technologies: ["Data Science", "AI/ML"],
+      summary: "Completed training on LLMs, generative AI and agent workflows.",
+      highlights: ["Delivered a demo project reporting 90%+ intent accuracy."],
+      technologies: ["LLMs", "Generative AI", "AI Agents"],
       year: "2025",
+    },
+    {
+      role: "Software Intern",
+      organization: "Mefapex Technology",
+      organizationType: "Internship",
+      period: "Jul 2024 – Aug 2024",
+      duration: "2 mos",
+      summary: "Supported ERP integration across 5+ modules for 3+ manufacturing clients.",
+      highlights: [],
+      technologies: ["ERP Integration", "Manufacturing Software"],
+      year: "2024",
     },
   ],
   TR: [
     {
-      role: "iOS & Backend Geliştirici Stajyeri",
-      organization: "Bluesense",
+      role: "Lisans Tezi · Çok Ajanlı Yapay Zekâ",
+      organization: "İstanbul Aydın Üniversitesi",
+      organizationType: "Araştırma",
+      period: "Eyl 2026 – Devam ediyor",
+      duration: "Devam ediyor",
+      location: "İstanbul · Trieste Üniversitesi iş birliğiyle",
+      summary:
+        "Orman Yangınına Müdahalede Çekişmeli ve İş Birlikçi Çok Ajanlı Yapay Zekâ: Uydu Verisiyle Beslenen Bir Simülasyon Çerçevesi.",
+      highlights: [
+        "Danışman: Dr. Tülay Özden; araştırma iş birliği: Giovanni Bacaro (Trieste Üniversitesi, Biyoçeşitlilik Laboratuvarı).",
+        "İş birlikçi ve çekişmeli ajanlar için uydu verisiyle beslenen yangın simülasyonunu inceliyorum.",
+        "Çok ajanlı performansı ölçmek için tekrarlı denemeler ve ablasyon çalışmaları planlıyorum.",
+      ],
+      technologies: ["Çok Ajanlı Sistemler", "Simülasyon", "Uydu Verisi", "Python"],
+      year: "2026",
+    },
+    {
+      role: "Yapay Zekâ Mesleki Gelişim Programı Stajyeri",
+      organization: "TNC Group · Software Persona",
       organizationType: "Staj",
-      period: "Tem 2026 – Devam ediyor",
-      duration: "2 ay",
-      location:
-        "İTÜ Ayazağa Yerleşkesi, Koru Yolu ARI 3 Binası, 34396 Maslak / İstanbul",
+      period: "Eki 2026 – Devam ediyor",
+      duration: "Devam ediyor",
+      summary: "Denetimli makine öğrenmesi hatları geliştiriyor ve değerlendiriyorum.",
+      highlights: [
+        "Keşifsel veri analizi (EDA) ve öznitelik mühendisliği.",
+        "Çapraz doğrulama ile model seçimi ve değerlendirme.",
+      ],
+      technologies: ["Python", "scikit-learn", "EDA", "Çapraz doğrulama"],
+      year: "2026",
+    },
+    {
+      role: "Backend & Yapay Zekâ Stajyeri",
+      organization: "İstanbul Üniversitesi – AUZEF",
+      organizationType: "Staj",
+      period: "Tem 2026 – Eyl 2026",
+      duration: "3 ay",
+      location: "İstanbul",
+      summary:
+        "Retrieval-augmented generation (RAG) tabanlı bir chatbot'a ve SSS çıkarımına katkıda bulundum.",
+      highlights: [
+        "Erişim kalitesi için precision@k ve recall@k ile değerlendirme planladım.",
+      ],
+      technologies: ["RAG", "LLM", "Bilgi Erişimi", "Python"],
+      year: "2026",
+    },
+    {
+      role: "iOS & Backend Geliştirici Stajyeri",
+      organization: "Bluesense AI",
+      organizationType: "Staj",
+      period: "Tem 2026 – Eyl 2026",
+      duration: "3 ay",
+      location: "Maslak, İstanbul",
       workMode: "Hibrit",
       summary:
         "Smart Beauty uygulaması için Swift ve SwiftUI kullanarak iOS özellikleri geliştirdim.",
@@ -195,15 +343,27 @@ const experiences: Record<Language, ExperienceCardData[]> = {
     },
     {
       role: "Yapay Zeka ve Teknoloji Akademisi Katılımcısı",
-      organization: "Yapay Zeka ve Teknoloji Akademisi",
-      period: "Oca 2025 – Eyl 2025",
-      duration: "9 ay",
+      organization: "Google Yapay Zeka ve Teknoloji Akademisi",
+      organizationType: "Teknik eğitim",
+      period: "Oca 2025 – Tem 2025",
+      duration: "7 ay",
       location: "Türkiye",
       workMode: "Uzaktan",
-      summary: "Yapay Zeka ve Teknoloji Akademisi / Data Science",
-      highlights: [],
-      technologies: ["Veri Bilimi", "Yapay Zeka"],
+      summary: "LLM, üretken yapay zekâ ve ajan iş akışları eğitimlerini tamamladım.",
+      highlights: ["%90+ niyet doğruluğu raporlayan bir demo proje sundum."],
+      technologies: ["LLM", "Üretken Yapay Zekâ", "Yapay Zekâ Ajanları"],
       year: "2025",
+    },
+    {
+      role: "Yazılım Stajyeri",
+      organization: "Mefapex Technology",
+      organizationType: "Staj",
+      period: "Tem 2024 – Ağu 2024",
+      duration: "2 ay",
+      summary: "3+ üretim müşterisi için 5+ modülde ERP entegrasyonunu destekledim.",
+      highlights: [],
+      technologies: ["ERP Entegrasyonu", "Üretim Yazılımı"],
+      year: "2024",
     },
   ],
 };
@@ -220,10 +380,10 @@ const copy = {
     navSkills: "Skills",
     navContact: "Contact",
     skipToContent: "Skip to main content",
-    eyebrow: "Software Engineering Student · Istanbul",
-    focus: "Backend · Distributed Systems · AI/ML",
+    eyebrow: "Final-year Software Engineering Student · Istanbul",
+    focus: "Applied AI · NLP · Multi-Agent Systems",
     intro:
-      "I build reliable software at the intersection of distributed systems, backend engineering, and applied machine learning.",
+      "I work on applied AI — natural language processing, retrieval-augmented generation and multi-agent systems — and on the scalable software that puts these models to use.",
     ctaProjects: "Explore selected work",
     ctaGitHub: "GitHub",
     ctaLinkedIn: "LinkedIn",
@@ -232,32 +392,37 @@ const copy = {
     projectsEyebrow: "01 — SELECTED WORK",
     projectsTitle: "Projects",
     projectsSubtitle:
-      "Three projects presented through the problem solved, my contribution, and the evidence available in each repository.",
+      "Four projects presented through the problem solved, my contribution, and the evidence available in each repository.",
     viewAll: "View every repository on GitHub",
     experienceEyebrow: "02 — EXPERIENCE",
     experienceTitle: "Experience",
     experienceSubtitle:
-      "Two experiences spanning production iOS and backend work alongside applied data science training.",
+      "Research, internships and training across applied AI, NLP and production software.",
     aboutEyebrow: "03 — PROFILE",
     aboutTitle: "About & journey",
     aboutBody:
-      "I enjoy turning complex technical ideas into understandable, maintainable products. I care about reliable backend systems, accessible interfaces, and improving the result with every iteration.",
+      "I'm drawn to research-driven intelligent systems: models that understand language, agents that cooperate under uncertainty, and the evaluation that shows whether they really work. I'm applying to master's programmes in Artificial Intelligence to go deeper into that work.",
     journeyTitle: "Education & international experience",
     journey: [
       {
-        label: "Software engineering",
-        meta: "Ongoing studies",
-        body: "Coursework and independent projects spanning backend systems, frontend foundations, data, and machine learning.",
+        label: "Istanbul Aydın University",
+        meta: "B.Sc. Software Engineering · 2022 – Jun 2027 (expected)",
+        body: "100% English, MÜDEK-accredited programme. CGPA 3.53/4.00, top 20% of the department. Coursework includes Advanced Topics in AI, Linear Algebra, Probability & Statistics, Algorithms and Numerical Methods.",
       },
       {
         label: "Universidad de Alicante",
-        meta: "Erasmus exchange · Spain",
-        body: "Studied in an international academic environment and developed experience working across cultures.",
+        meta: "Erasmus+ exchange · Computer Science · 2024 – 2025",
+        body: "Ranked 1st in the university-wide Erasmus+ selection exam and awarded the Santander Open Academy International Mobility Scholarship as one of 19 recipients.",
       },
       {
-        label: "United States",
-        meta: "Work & Travel · two summers",
-        body: "Built practical communication, adaptability, and cross-cultural experience across two summer seasons.",
+        label: "Certificates",
+        meta: "AI & NLP · 2026",
+        body: "MIT Open Learning – Universal AI (completed) and Microsoft Applied Skills – Azure AI Language / NLP.",
+      },
+      {
+        label: "Beyond code",
+        meta: "Entrepreneurship & community",
+        body: "Founder of Larwen, an e-commerce venture where I analyse sales data with Power BI. International Student Mentor since 2024, and two summers in the US through Work & Travel.",
       },
     ],
     technologiesEyebrow: "04 — CAPABILITIES",
@@ -265,9 +430,9 @@ const copy = {
     technologiesSubtitle:
       "Grouped by where I use them, with the animated canvas kept as a secondary visual layer.",
     contactEyebrow: "05 — CONTACT",
-    contactTitle: "Let’s build something reliable.",
+    contactTitle: "Let’s talk research.",
     contactBody:
-      "For a CV, a deeper project walkthrough, or a junior opportunity, reach me by email or LinkedIn.",
+      "For research collaborations, graduate programme enquiries, my CV or a deeper project walkthrough, reach me by email or LinkedIn.",
     contactEmail: "Send an email",
     contactLinkedIn: "Open LinkedIn",
     footer: "© 2026 Barış Köse · Made with care in Istanbul",
@@ -283,10 +448,10 @@ const copy = {
     navSkills: "Yetkinlikler",
     navContact: "İletişim",
     skipToContent: "Ana içeriğe geç",
-    eyebrow: "Yazılım Mühendisliği Öğrencisi · İstanbul",
-    focus: "Backend · Dağıtık Sistemler · AI/ML",
+    eyebrow: "Yazılım Mühendisliği Son Sınıf Öğrencisi · İstanbul",
+    focus: "Uygulamalı Yapay Zekâ · NLP · Çok Ajanlı Sistemler",
     intro:
-      "Dağıtık sistemler, backend mühendisliği ve uygulamalı makine öğrenmesinin kesişiminde güvenilir yazılımlar geliştiriyorum.",
+      "Uygulamalı yapay zekâ üzerine çalışıyorum: doğal dil işleme, retrieval-augmented generation ve çok ajanlı sistemler; ayrıca bu modelleri işe koşan ölçeklenebilir yazılımlar.",
     ctaProjects: "Seçilmiş projeleri incele",
     ctaGitHub: "GitHub",
     ctaLinkedIn: "LinkedIn",
@@ -295,32 +460,37 @@ const copy = {
     projectsEyebrow: "01 — SEÇİLMİŞ ÇALIŞMALAR",
     projectsTitle: "Projeler",
     projectsSubtitle:
-      "Üç projeyi çözülen problem, kişisel katkım ve her depoda bulunan doğrulanabilir kanıtlarla sunuyorum.",
+      "Dört projeyi çözülen problem, kişisel katkım ve her depoda bulunan doğrulanabilir kanıtlarla sunuyorum.",
     viewAll: "GitHub'daki tüm depoları gör",
     experienceEyebrow: "02 — DENEYİM",
     experienceTitle: "Deneyimlerim",
     experienceSubtitle:
-      "Üretim ortamındaki iOS ve backend çalışmalarını uygulamalı veri bilimi eğitimiyle birleştiren iki deneyim.",
+      "Uygulamalı yapay zekâ, NLP ve üretim yazılımı alanlarında araştırma, staj ve eğitim deneyimlerim.",
     aboutEyebrow: "03 — PROFİL",
     aboutTitle: "Hakkımda ve yolculuğum",
     aboutBody:
-      "Karmaşık teknik fikirleri anlaşılır ve sürdürülebilir ürünlere dönüştürmeyi seviyorum. Güvenilir backend sistemlerini, erişilebilir arayüzleri ve her iterasyonda sonucu iyileştirmeyi önemsiyorum.",
+      "Araştırma odaklı akıllı sistemler ilgimi çekiyor: dili anlayan modeller, belirsizlik altında iş birliği yapan ajanlar ve gerçekten işe yarayıp yaramadıklarını gösteren değerlendirme. Bu alanda derinleşmek için Yapay Zekâ yüksek lisans programlarına başvuruyorum.",
     journeyTitle: "Eğitim ve uluslararası deneyim",
     journey: [
       {
-        label: "Yazılım mühendisliği",
-        meta: "Devam eden eğitim",
-        body: "Backend sistemleri, frontend temelleri, veri ve makine öğrenmesini kapsayan dersler ve bağımsız projeler.",
+        label: "İstanbul Aydın Üniversitesi",
+        meta: "Yazılım Mühendisliği Lisans · 2022 – Haz 2027 (beklenen)",
+        body: "%100 İngilizce, MÜDEK akrediteli program. GNO 3,53/4,00, bölümün ilk %20'si. Dersler arasında Yapay Zekâda İleri Konular, Lineer Cebir, Olasılık ve İstatistik, Algoritmalar ve Sayısal Yöntemler var.",
       },
       {
         label: "Universidad de Alicante",
-        meta: "Erasmus değişimi · İspanya",
-        body: "Uluslararası bir akademik ortamda eğitim aldım ve farklı kültürlerle çalışma deneyimi geliştirdim.",
+        meta: "Erasmus+ değişimi · Bilgisayar Bilimleri · 2024 – 2025",
+        body: "Üniversite genelindeki Erasmus+ seçme sınavında 1. oldum ve 19 kişiden biri olarak Santander Open Academy Uluslararası Hareketlilik Bursu'nu aldım.",
       },
       {
-        label: "Amerika Birleşik Devletleri",
-        meta: "Work & Travel · iki yaz",
-        body: "İki yaz dönemi boyunca iletişim, uyum ve kültürler arası çalışma deneyimi kazandım.",
+        label: "Sertifikalar",
+        meta: "Yapay Zekâ & NLP · 2026",
+        body: "MIT Open Learning – Universal AI (tamamlandı) ve Microsoft Applied Skills – Azure AI Language / NLP.",
+      },
+      {
+        label: "Kodun ötesinde",
+        meta: "Girişimcilik ve topluluk",
+        body: "Satış verilerini Power BI ile analiz ettiğim e-ticaret girişimi Larwen'in kurucusuyum. 2024'ten beri Uluslararası Öğrenci Mentoruyum; Work & Travel ile ABD'de iki yaz geçirdim.",
       },
     ],
     technologiesEyebrow: "04 — YETKİNLİKLER",
@@ -328,9 +498,9 @@ const copy = {
     technologiesSubtitle:
       "Kullandığım alana göre gruplandı; hareketli canvas ikincil bir görsel katman olarak tutuldu.",
     contactEyebrow: "05 — İLETİŞİM",
-    contactTitle: "Birlikte güvenilir bir şey geliştirelim.",
+    contactTitle: "Araştırma üzerine konuşalım.",
     contactBody:
-      "CV, detaylı proje anlatımı veya junior bir fırsat için e-posta ya da LinkedIn üzerinden ulaşabilirsiniz.",
+      "Araştırma iş birlikleri, lisansüstü program soruları, CV'm veya detaylı bir proje anlatımı için e-posta ya da LinkedIn üzerinden ulaşabilirsiniz.",
     contactEmail: "E-posta gönder",
     contactLinkedIn: "LinkedIn'i aç",
     footer: "© 2026 Barış Köse · İstanbul'da özenle geliştirildi",
@@ -381,6 +551,18 @@ function subscribeToLanguage(onStoreChange: () => void) {
   };
 }
 
+const WIDE_QUERY = "(min-width: 768px)";
+
+function subscribeToWide(onStoreChange: () => void) {
+  const query = window.matchMedia(WIDE_QUERY);
+  query.addEventListener("change", onStoreChange);
+  return () => query.removeEventListener("change", onStoreChange);
+}
+
+function getWideSnapshot() {
+  return window.matchMedia(WIDE_QUERY).matches;
+}
+
 export default function Home() {
   const language = useSyncExternalStore<Language>(
     subscribeToLanguage,
@@ -395,6 +577,16 @@ export default function Home() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = !!useReducedMotion();
+  const isWide = useSyncExternalStore(subscribeToWide, getWideSnapshot, () => false);
+  const experienceListRef = useRef<HTMLOListElement>(null);
+  const setExperienceListRef = useCallback((node: HTMLOListElement | null) => {
+    experienceListRef.current = node;
+  }, []);
+  const { scrollYProgress: experienceProgress } = useScroll({
+    target: experienceListRef,
+    offset: ["start start", "end end"],
+  });
+  const stackExperience = isWide && !reduceMotion;
   const t = copy[language];
 
   useLayoutEffect(() => {
@@ -726,7 +918,7 @@ export default function Home() {
 
               <div
                 key={`project-grid-${language}`}
-                className="mt-12 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+                className="mt-12 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
               >
                 {projects[language].map((project, index) => (
                   <ProjectCard
@@ -773,13 +965,22 @@ export default function Home() {
                 </p>
               </ScrollReveal>
 
-              <ol key={`experience-list-${language}`} className="mt-12 space-y-6">
+              <ol
+                ref={setExperienceListRef}
+                key={`experience-list-${language}`}
+                className={`mt-12 space-y-6 ${stackExperience ? "md:space-y-[18vh] md:pb-[6vh]" : ""}`}
+              >
                 {experiences[language].map((experience, index) => (
                   <ExperienceCard
                     key={`${experience.organization}-${experience.role}`}
                     experience={experience}
                     index={index}
                     reducedMotion={reduceMotion}
+                    stack={
+                      stackExperience
+                        ? { progress: experienceProgress, total: experiences[language].length }
+                        : undefined
+                    }
                   />
                 ))}
               </ol>
